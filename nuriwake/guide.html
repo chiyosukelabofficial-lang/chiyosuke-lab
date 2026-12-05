@@ -3,31 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>使い方｜ぬりわけMAP福岡｜福岡のまちしらべ。</title>
-<meta name="description" content="ぬりわけMAP福岡の使い方。データの読み込み、絞り込み、エリア分析、地図のコピー。">
+<title>ぬりわけMAP福岡とは｜住所リストを町丁目の地図に（使い方）｜福岡のまちしらべ。</title>
+<meta name="description" content="ぬりわけMAP福岡は、ExcelやCSVの住所リストを読み込むだけで、福岡都市圏2,839の町丁目ごとに件数や金額を色分けする無料ツールです。営業エリアの見直し、チラシ配布、出店候補地の検討に。データは外部に送信しません。">
+<link rel="canonical" href="https://chiyosuke-lab.com/nuriwake/guide.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7051674943158450"
+     crossorigin="anonymous"></script>
+<style>
+/* 主役は「表が地図に変わる」瞬間。ほかは調査ノートの静けさで。 */
+.lp-hero{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:36px 48px;align-items:start;padding-block:52px 56px}
+.lp-hero h1{grid-column:1/-1;font-family:var(--f-head);font-weight:900;font-size:clamp(32px,4.6vw,56px);line-height:1.3;letter-spacing:.03em;margin:0 0 -8px}
+.lp-hero p{color:var(--muted);font-size:16.5px;margin:0 0 26px;max-width:28em}
+.acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--ai);color:#fff;font-weight:900;font-size:16px;text-decoration:none;border-radius:4px}
+.btn:hover{background:#163a5c}
+.acts a.sub{font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:24px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.facts li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--shu);border-radius:50%;margin-right:7px;vertical-align:2px}
+@media(max-width:980px){.lp-hero .wrap{grid-template-columns:1fr;padding-block:36px 40px}}
+
+/* 表 → 地図 */
+.morph{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:0}
+.sheet{background:#fff;border:1px solid var(--rule);font-size:12.5px;line-height:1.3;box-shadow:6px 6px 0 var(--paper)}
+.sheet .bar{display:flex;gap:0;border-bottom:1px solid var(--rule);background:#f1f4f2;color:var(--muted);font-size:11px}
+.sheet .bar span{padding:4px 8px;border-right:1px solid var(--rule)}
+.sheet .bar span:first-child{background:#fff;color:var(--ink);font-weight:700}
+.sheet table{margin:0;font-size:12.5px;background:none}
+.sheet th,.sheet td{padding:6px 8px;border-bottom:1px solid var(--rule-2);border-right:1px solid var(--rule-2);white-space:nowrap}
+.sheet th{border-bottom:1px solid var(--rule);color:var(--muted);font-weight:700;font-size:11.5px;background:#f8faf9}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr:hover td{background:none}
+.sheet tr.hl td{background:#fdf1dc}
+.arrow{justify-self:center;width:26px;height:26px;color:var(--shu)}
+.mapw{margin:0}
+.mapw img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule)}
+.mapw figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.morph .sheet{animation:in .7s ease-out both}
+.morph .arrow{animation:in .5s .6s ease-out both}
+.morph .mapw img{animation:paint 1.1s .8s ease-out both}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}}
+@keyframes paint{from{filter:grayscale(1) contrast(.6);opacity:.4}}
+@media(max-width:560px){.morph{grid-template-columns:1fr;gap:10px}.arrow{rotate:90deg}.sheet{overflow-x:auto}}
+
+/* 本文 */
+.lp{max-width:var(--w)}
+.lp h2{font-family:var(--f-head);font-weight:900;font-size:clamp(23px,2.8vw,30px);line-height:1.4;margin:72px 0 8px}
+.lp .intro{color:var(--muted);max-width:40em;margin:0 0 22px}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--ink)}
+@media(max-width:760px){.uses{grid-template-columns:1fr}}
+.uses section{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.uses h3{margin:0 0 6px;font-size:19px}
+.uses p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.uses .q{display:block;font-family:var(--f-head);font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px}
+.uses a{font-size:14px;font-weight:700}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--rule);counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--f-head);font-weight:900;font-size:34px;line-height:1;color:var(--ai);grid-row:span 2}
+.steps h3{margin:0;font-size:18px}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:15px;max-width:46em}
+.steps kbd{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#fff;color:var(--ink)}
+
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;background:var(--sheet);border-left:3px solid var(--ai);padding:26px 28px;margin-top:72px}
+.safe h2{margin:0 0 6px;font-size:24px}
+.safe p{margin:0;color:var(--muted);font-size:15px}
+.safe ul{margin:0;padding-left:1.2em;font-size:15px}
+@media(max-width:760px){.safe{grid-template-columns:1fr}}
+
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:24px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg);top:28px}
+.faq details p{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:48em}
+
+.reads{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);columns:2 22em;column-gap:48px}
+.reads li{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.reads a{display:block;padding:14px 0;font-weight:700;text-decoration:none;color:var(--ink)}
+.reads a:hover{color:var(--ai);text-decoration:underline}
+.end{margin:72px 0 0;padding:34px 0;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.end p{margin:0;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.4vw,26px)}
+</style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/">キッズメニュー</a><a href="/nuriwake/">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
-<main class="wrap prose">
-<h1>ぬりわけMAP福岡の使い方</h1>
-<p class="lead">住所の入ったExcel・CSVを読み込むだけで、福岡都市圏の町丁目ごとに色分けした地図ができます。</p>
-<p><a href="/nuriwake/">→ ツールを開く</a></p>
-<h2>1. データを読み込む</h2>
-<p>「自分のデータを読み込む」から、Excel（.xlsx / .xls）かCSVを選ぶか、画面にドラッグ＆ドロップします。住所・町名・町丁コードのどれかの列があれば、自動で町丁目に照合して地図に反映します。郵便番号・電話番号・氏名などの列は、集計に使いません。</p>
-<h2>2. 絞り込む（スライサー）</h2>
-<p>業種・プラン・担当者などの列は、自動で「絞り込み」の項目になります。日付は年・年月に、金額は切りの良い帯に分かれます。項目を押すと選択でき、同じ列の中は「どれか」、別の列どうしは「かつ」の条件になります。</p>
-<h2>3. 単位と見え方を変える</h2>
-<p>集計の単位を、町丁目・町名・小学校区・中学校区・区／市町から選べます。範囲を選ぶと、その範囲の中で色の段階を計算し直します。学校区の範囲、鉄道、道路・河川、地名の表示も切り替えられます。</p>
-<h2>4. 場所をクリックして詳しく見る</h2>
-<p>地図上の場所をクリックすると、その場所のデータの件数、金額の合計・平均、項目ごとの内訳、推移・分布のグラフ、元データの一覧が表示されます。</p>
-<h2>5. 地図をコピーして資料に使う</h2>
-<p>「見えている地図をコピー」を押すと、凡例と出典の入った画像がクリップボードに入ります。そのまま資料に貼り付けられます。</p>
-<h2>データは送信されません</h2>
-<p>読み込んだデータは、あなたのブラウザの中だけで処理します。詳しくは<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/">キッズメニュー</a><a href="/nuriwake/" aria-current="page">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
+
+<section class="lp-hero"><div class="wrap">
+  <h1>住所のリストを、<br>町丁目の地図に。</h1>
+  <div>
+    <p>ぬりわけMAP福岡は、ExcelやCSVの住所リストを読み込むだけで、福岡都市圏の町丁目ごとに件数や金額を色分けする無料のツールです。表を眺めていても見えなかった「どこに集まっているか」が、一枚の地図になります。</p>
+    <div class="acts"><a class="btn" href="/nuriwake/">ツールを開く</a><a class="sub" href="#steps">使い方を見る</a></div>
+    <ul class="facts"><li>無料・登録なし</li><li>データは外部に送信しない</li><li>福岡市7区と周辺16市町・2,839町丁目</li></ul>
+  </div>
+  <div class="morph" aria-label="住所リストが町丁目の地図になる例">
+    <div class="sheet" aria-hidden="true">
+      <div class="bar"><span>顧客リスト.xlsx</span><span>Sheet1</span></div>
+      <table>
+        <tr><th>顧客名</th><th>住所</th><th>売上</th></tr>
+        <tr><td>A社</td><td>中央区大名2-6</td><td class="n">42,000</td></tr>
+        <tr class="hl"><td>B様</td><td>中央区薬院1-14</td><td class="n">18,500</td></tr>
+        <tr><td>C店</td><td>中央区天神3-2</td><td class="n">96,000</td></tr>
+        <tr class="hl"><td>D様</td><td>中央区薬院3-7</td><td class="n">7,800</td></tr>
+        <tr><td>E社</td><td>中央区赤坂1-12</td><td class="n">55,200</td></tr>
+        <tr><td>F様</td><td>中央区平尾2-5</td><td class="n">12,300</td></tr>
+        <tr><td>…</td><td>…</td><td class="n">…</td></tr>
+      </table>
+    </div>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    <figure class="mapw"><img src="/area/img/fukuoka-chuo-dens.svg" alt="福岡市中央区の町丁目を色分けした地図の例" width="640" height="520"><figcaption>色分けの例（福岡市中央区・人口密度）</figcaption></figure>
+  </div>
+</div></section>
+
+<main class="wrap lp">
+  <h2>こんな場面で使われています</h2>
+  <p class="intro">リストを地図にすると、数字の並びが「場所の話」に変わります。営業・販促・店舗計画で、よくある使い方を4つ紹介します。</p>
+  <div class="uses">
+    <section><span class="q">担当エリアの区割りが、実態とずれていない？</span><h3>営業エリアを見直す</h3><p>顧客の分布を町丁目ごとに色分けすると、顧客が薄いのに手厚く回っている地域や、顧客が集まっているのに訪問が届いていない地域が見えてきます。担当替えや巡回ルートを決めるときの根拠になります。</p><a href="/articles/sales-territory.html">営業担当エリアの決め方と見直し方</a></section>
+    <section><span class="q">チラシは、どの町に厚く配る？</span><h3>ポスティングの配布エリアを決める</h3><p>過去に反響があった住所を地図にしておくと、次の配布エリアを感覚ではなく実績で選べます。配布の単価が積み上がる作業だからこそ、当たりを付けてから配る効果は大きくなります。</p><a href="/articles/posting-area.html">配布エリアを地図で決める方法</a></section>
+    <section><span class="q">今のお客様は、どこから来ている？</span><h3>出店・拠点の候補地を絞る</h3><p>既存の顧客が集まる場所と、まだ届いていない場所の境目は、新しい拠点の候補になりやすい場所です。人口や世帯のデータと重ねると、候補をさらに絞り込めます。</p><a href="/articles/store-location.html">出店候補地をデータで絞る手順</a></section>
+    <section><span class="q">あの販促は、どの町で効いた？</span><h3>販促の効果を振り返る</h3><p>キャンペーン前と後の申込や来店を町丁目ごとに比べると、効いた地域と効かなかった地域が分かります。期間で絞り込めるので、月ごとの変化も追えます。</p><a href="/articles/promotion-review.html">販促の効果を町丁目単位で振り返る</a></section>
+  </div>
+
+  <h2 id="steps">使い方</h2>
+  <p class="intro">用意するのは、住所の列があるExcelかCSVだけです。読み込んでから地図を資料に貼るまで、5つの手順で進みます。</p>
+  <ol class="steps">
+    <li><h3>データを読み込む</h3><p>「自分のデータを読み込む」から Excel（.xlsx / .xls）か CSV を選ぶか、画面にドラッグ＆ドロップします。住所・町名・町丁コードのどれかの列があれば、自動で町丁目に照合して地図に反映します。郵便番号・電話番号・氏名などの列は集計に使いません。</p></li>
+    <li><h3>絞り込む</h3><p>業種・プラン・担当者などの列は、自動で絞り込みの項目（スライサー）になります。日付は年・年月に、金額はきりの良い帯に分かれます。同じ列の中は「どれか」、別の列どうしは「かつ」の条件で絞り込めます。</p></li>
+    <li><h3>集計の単位と範囲を選ぶ</h3><p>町丁目・町名・小学校区・中学校区・区／市町から単位を選べます。範囲を絞ると、その範囲の中で色の段階を計算し直します。学校区の境界、鉄道、道路・河川、地名の表示も切り替えられます。</p></li>
+    <li><h3>気になる場所を詳しく見る</h3><p>地図上の場所をクリックすると、件数、金額の合計と平均、項目ごとの内訳、推移や分布のグラフ、元のデータの一覧が出ます。</p></li>
+    <li><h3>地図を資料に貼る</h3><p><kbd>見えている地図をコピー</kbd>を押すと、凡例と出典の入った画像がクリップボードに入ります。そのまま会議資料や提案書に貼り付けられます。</p></li>
+  </ol>
+
+  <div class="safe">
+    <div><h2>データは、あなたのブラウザから出ません</h2><p>読み込んだファイルは、あなたのパソコンのブラウザの中だけで処理します。ファイルの中身がサーバーに送られることはないので、社外秘の顧客リストでも試せます。</p></div>
+    <ul><li>アップロードの仕組みはなく、ファイルの中身を外部に送る通信はありません</li><li>「このブラウザに保存」にチェックしたときだけ、次回のためにあなたのブラウザの中に保存します。チェックしなければ残りません</li><li>しくみの詳しい説明は<a href="/articles/safe-local-analysis.html">顧客データを外部に送らずに分析する方法</a>と<a href="/privacy.html">プライバシーポリシー</a>にあります</li></ul>
+  </div>
+
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details><summary>料金はかかりますか？</summary><p>無料です。会員登録もいりません。運営費はサイト内の広告でまかなっています。</p></details>
+    <details><summary>どの地域に対応していますか？</summary><p>福岡市の7区と、周辺の16市町（筑紫野市・春日市・大野城市・宗像市・太宰府市・古賀市・福津市・糸島市・那珂川市・宇美町・篠栗町・志免町・須恵町・新宮町・粕屋町・久山町）の、2,839の町丁目に対応しています。</p></details>
+    <details><summary>住所はどんな書き方でも読み込めますか？</summary><p>「福岡市中央区大名2-6-1」のような一般的な書き方なら照合できます。全角と半角の混在や、「ヶ」と「ケ」のような表記の違いもある程度は吸収します。照合できなかった住所は画面で一覧を確認できるので、表記をそろえてから読み込み直してください。整え方は<a href="/articles/excel-address-cleanup.html">Excelの住所リストを地図化する前の整え方</a>にまとめています。</p></details>
+    <details><summary>何件くらいまで扱えますか？</summary><p>件数の上限は決めていません。ただ、ブラウザの中で処理するので、とても大きなリストではパソコンの性能によって動きが重くなることがあります。</p></details>
+    <details><summary>地図を資料に使ってもいいですか？</summary><p>使えます。コピーした画像には、凡例と出典（国勢調査の境界データなど）が入っています。資料に貼るときの注意点は<a href="/articles/map-for-documents.html">色分け地図を会議資料・提案書に使うコツ</a>をご覧ください。</p></details>
+    <details><summary>社内の規定でWebツールが使えません</summary><p>インターネットにつながずに動くローカル版を準備しています。ご希望の方は<a href="/about.html#contact">お問い合わせ</a>からご連絡ください。</p></details>
+  </div>
+
+  <h2>あわせて読みたい解説</h2>
+  <ul class="reads">
+    <li><a href="/articles/address-map-benefits.html">住所データを地図で色分けすると何が分かるか</a></li>
+    <li><a href="/articles/towncode-matching.html">住所と町丁目の「照合」の仕組みと、うまくいかない住所のパターン</a></li>
+    <li><a href="/articles/area-analysis-units.html">エリア分析の集計単位の選び方</a></li>
+    <li><a href="/articles/choropleth-tips.html">地図の色分けで誤解させないコツ</a></li>
+    <li><a href="/articles/slicer-filter.html">絞り込み（スライサー）でデータの見え方はどう変わるか</a></li>
+    <li><a href="/articles/catchment-not-circle.html">商圏は「半径○kmの円」では決まらない</a></li>
+  </ul>
+
+  <div class="end"><p>手元のリストで、まず一枚つくってみる。</p><a class="btn" href="/nuriwake/">ツールを開く</a></div>
 </main>
+
 <footer class="site"><div class="wrap"><span>© 福岡のまちしらべ。（運営：ちよすけラボ）</span><span><a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/about.html#contact">お問い合わせ</a> ・ <a href="/terms.html">利用規約・出典</a></span></div></footer>
-</body></html>
+</body>
+</html>
