@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7051674943158450"
+     crossorigin="anonymous"></script>
 <style>
 /* VOICE: 子連れの親が駐車場で片手で決められる、迷わない道具
    IDEA: お子様ランチの紙マット＋値札
@@ -36,6 +38,12 @@ a{color:inherit}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:14px}
 .logo img{width:22px;height:22px}
+.top .wrap{flex-wrap:wrap}
+.top nav{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.top nav a{text-decoration:none}
+.sitefoot{border-top:2px solid var(--line);margin-top:18px;padding:12px 0 22px;font-size:13px;color:var(--sub)}
+.sitefoot .wrap{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.sitefoot a{text-decoration:none}
 h1{font-size:clamp(24px,4vw,36px);font-weight:800;margin:8px 0 4px}
 h1 em{font-style:normal;color:var(--red)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:s}
@@ -43,7 +51,7 @@ h1 em{font-style:normal;color:var(--red)}
 .how li::before{content:counter(s);position:absolute;left:10px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
 @media(max-width:560px){.how li{font-size:13px;padding-left:38px}}
 </style>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><span class="small">福岡・子連れ外食</span></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/">キッズメニュー</a><a href="/nuriwake/">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
 <div class="wrap">
   <h1>キッズメニューが<em>安い</em>お店MAP</h1>
   <ol class="how"><li>場所を選ぶ</li><li>安い店が並ぶ</li><li>押して「ここへ行く」</li></ol>
@@ -158,6 +166,7 @@ h1 em{font-style:normal;color:var(--red)}
   <p class="small" style="margin-top:14px">値段は2026年12月5日時点で集めた店内の税込価格です。店舗や時期で変わるので、行く前に店頭や公式アプリで確かめてください。店の位置はOpenStreetMap（© OpenStreetMap contributors、2026年12月取得）、区・市の境界は国勢調査の町丁目境界をもとにしています。載っていない店もあります。距離は直線距離です。</p>
   <p class="small"><a href="/">福岡のまちしらべ。トップへ</a> ・ <a href="/privacy.html">プライバシーポリシー</a>　現在地はこの画面の中だけで使い、どこにも送信しません。</p>
 </section>
+<footer class="sitefoot"><div class="wrap"><span>© 福岡のまちしらべ。（運営：ちよすけラボ）</span><span><a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/about.html#contact">お問い合わせ</a> ・ <a href="/terms.html">利用規約・出典</a></span></div></footer>
 
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script>
