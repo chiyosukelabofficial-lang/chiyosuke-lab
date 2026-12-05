@@ -13,159 +13,183 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7051674943158450"
      crossorigin="anonymous"></script>
 <style>
-/* VOICE: 子連れの親が駐車場で片手で決められる、迷わない道具
-   IDEA: お子様ランチの紙マット＋値札
-   PICTURE: 本物の地図に値札ピン、下に「近い順・安い順」のリスト
-   COLOUR/TYPE: 白い紙、トマト赤・たまご黄・寿司の青、M PLUS Rounded
-   LAYOUT: ①どこで探す？ ②地図 ③リスト の縦一本。PCは地図とリストを左右に */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#16181e);--paper:light-dark(#fff,#1f2229);--ink:light-dark(#22263a,#eef0f5);--sub:light-dark(#5d6275,#a7adbd);--line:light-dark(#e6dfcd,#343946);--red:#e8412c;--yel:#f3b300;--blue:#1f6fd1;--pink:#d81b72;--brown:#9a5a2c;--me:#1a73e8}
+/* ねだんのものさし：子連れの親が、値段の並びをひと目で見て、近くの一軒に決めるための道具。
+   主役は上部の「ものさし」だけ。ほかは静かに。 */
+:root{--paper:#fafaf7;--card:#fff;--ink:#1b1f3b;--sub:#5b6078;--rule:#d9dbe3;--ketchup:#e23d28;--egg:#ffc928;--me:#1a6fe0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-feature-settings:"palt";overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance;word-break:auto-phrase}
 button{font:inherit;color:inherit}
 a{color:inherit}
-.small{font-size:13px;color:var(--sub)}
-.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
+.wrap{max-width:1180px;margin:auto;padding:0 max(3.2vw,16px)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--me);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header / footer（サイト共通の導線） */
+.top{padding:12px 0;border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:14px}
+.logo img{width:20px;height:20px}
+.top nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--sub)}
+.top nav a{text-decoration:none}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ketchup)}
+.sitefoot{border-top:1px solid var(--rule);margin-top:40px;padding:16px 0 28px;font-size:13px;color:var(--sub)}
+.sitefoot .wrap{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.sitefoot a{text-decoration:none}
+
+/* hero */
+.hero{padding-top:30px;padding-bottom:6px}
+.hero h1{font-size:clamp(26px,4.4vw,44px);font-weight:800;letter-spacing:.01em}
+.hero p{margin:8px 0 0;color:var(--sub);max-width:40em;font-size:15px}
+
+/* ものさし */
+.ruler{position:relative;margin:22px 0 8px;padding:0 22px 30px}
+.tags{position:relative;height:var(--h,150px)}
+.tag{position:absolute;bottom:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;pointer-events:none}.tag b{pointer-events:auto}
+.tag b{display:block;background:var(--c);color:var(--fg,#fff);font-weight:800;font-size:13px;line-height:1;padding:6px 8px 5px;border-radius:7px;white-space:nowrap;transition:transform .15s}
+.tag i{display:block;width:2px;height:var(--stem,10px);background:var(--c);opacity:.55}
+.tag:hover b,.tag[aria-pressed=true] b{transform:translateY(-3px)}
+.tag[aria-pressed=true] b{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.tag.dim{opacity:.22}
+.axis{position:relative;height:2px;background:var(--ink)}
+.tick{position:absolute;top:0;translate:-50% 0;font-size:12px;color:var(--sub);font-weight:700;padding-top:8px}
+.tick::before{content:"";position:absolute;left:50%;top:-4px;width:2px;height:10px;background:var(--ink)}
+.rnote{font-size:13px;color:var(--sub);margin:0}
+.rnote button{border:0;background:none;padding:0;font-weight:800;text-decoration:underline;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.ruler{overflow-x:auto;scrollbar-width:thin;margin:16px calc(-1*max(3.2vw,16px)) 8px;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ruler>.inner{width:1020px}}
+.ruler.go .tag b{animation:drop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k)*28ms)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+
+/* 場所を選ぶ */
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gps{min-height:46px;border-radius:999px;border:0;background:var(--me);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;padding:0 18px 0 14px;cursor:pointer}
+.gps svg{width:20px;height:20px}
+.gps[aria-busy=true]{opacity:.7}
+.wlabel{font-size:13px;color:var(--sub);font-weight:700;margin-left:6px}
+.wards{display:flex;flex-wrap:wrap;gap:6px}
+.wd{min-height:40px;border-radius:999px;border:1.5px solid var(--rule);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;padding:0 12px}
+.wd small{font-size:11px;color:var(--sub);margin-left:4px;font-weight:500}
+.wd[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wd[aria-pressed=true] small{color:#c9cbe0}
+.msg{flex-basis:100%;margin:4px 0 0;font-size:14px;display:none}
+.msg.show{display:block}
+.msg button{border:0;background:none;text-decoration:underline;font-weight:800;cursor:pointer;padding:0}
+
+/* 結果 */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;margin-top:20px;align-items:start}
+@media(max-width:880px){.res{grid-template-columns:minmax(0,1fr);gap:16px}}
+.mapbox{position:sticky;top:12px;border-radius:14px;overflow:hidden;background:#e9eaee}
+@media(max-width:880px){.mapbox{position:relative;top:0}}
+#map{height:min(74vh,680px)}
+@media(max-width:880px){#map{height:44vh;min-height:300px}}
+.leaflet-container{font:inherit;background:#e9eaee}
+.pt{background:var(--c);color:#fff;font-weight:800;font-size:12px;line-height:1;padding:4px 6px;border-radius:6px;border:1.5px solid #fff;white-space:nowrap;transform:translate(-50%,-100%);position:absolute;left:0;top:0;font-variant-numeric:tabular-nums}
+.pt::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:5px solid transparent;border-top-color:var(--c)}
+.pt.u{color:var(--ink)}
+.pt.on{scale:1.35;z-index:9;box-shadow:0 0 0 2px var(--ink)}
+.me{width:18px;height:18px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 2px var(--me),0 2px 6px #0006}
+.mapnote{position:absolute;z-index:500;left:8px;right:8px;top:8px;background:var(--card);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;display:none;box-shadow:0 0 0 2px var(--ink)}
+.mapnote.show{display:block}
+.wl{font-weight:800;font-size:13px;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.seg{display:inline-flex;background:#eceef3;border-radius:999px;padding:3px}
+.seg button{min-height:38px;border:0;background:none;font-weight:800;cursor:pointer;font-size:14px;padding:0 16px;border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px #1b1f3b33}
+.sel{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--sub)}
+.sel select{font:inherit;font-weight:700;color:var(--ink);border:1.5px solid var(--rule);background:var(--card);border-radius:10px;min-height:38px;padding:0 8px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.head h2{font-size:20px}
+.head span{font-size:13px;color:var(--sub)}
+.clr{border:0;background:none;padding:0;margin-left:8px;font-weight:800;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+/* チェーン行：値段が左に立つメニュー表 */
+.ch{border-bottom:1px solid var(--rule)}
+.ch>button{width:100%;display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 2px;border:0;background:none;cursor:pointer;text-align:left}
+.yen{font-weight:800;font-size:28px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yen small{font-size:12px;margin-left:2px;font-weight:700}
+.yen.na{font-size:14px;color:var(--sub);font-weight:700}
+.nm{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.nm .sw{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.sub{display:block;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{text-align:right;font-size:13px;color:var(--sub);white-space:nowrap;line-height:1.35}
+.cnt b{display:block;color:var(--ink);font-size:15px}
+.ch>button::after{content:"";grid-column:3;display:none}
+.det{display:none;padding:0 2px 18px 6.6em}
+@media(max-width:560px){.det{padding-left:2px}}
+.ch.open .det{display:block}
+.ch.open{background:linear-gradient(var(--card),var(--card)) padding-box;box-shadow:-10px 0 0 var(--card),10px 0 0 var(--card)}
+.det ul.menu{margin:0 0 8px;padding-left:1.1em}
+.bds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.bd{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fff3c4;white-space:nowrap}
+.tip{margin:0 0 4px;font-size:14px}
+.when{font-size:12px;color:var(--sub);margin:0 0 10px}
+.stores{list-style:none;margin:0;padding:0;border-top:1px dashed var(--rule)}
+.stores li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14px}
+.stores .d{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stores .d small{font-weight:500;color:var(--sub);margin-left:4px}
+.lk{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer;border:0}
+.lk.go{background:var(--ketchup);color:#fff}
+.lk.zm{background:#eceef3}
+.more{width:100%;min-height:44px;margin-top:12px;border-radius:999px;border:1.5px solid var(--ink);background:none;font-weight:800;cursor:pointer}
+.empty{padding:28px 8px;color:var(--sub)}
+.empty button{border:0;background:none;padding:0;font-weight:800;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+/* コツ */
+.foot{margin-top:44px;margin-bottom:0}
+.foot h2{font-size:20px;margin:0 0 12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
+.tips li{font-size:14px;color:var(--sub);border-top:3px solid var(--egg);padding-top:10px}
+.tips b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.small{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/" aria-current="page">キッズメニュー</a><a href="/nuriwake/">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
 
-<style>
-.top{border-top:8px solid var(--red);padding:10px 0 4px}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:14px}
-.logo img{width:22px;height:22px}
-.top .wrap{flex-wrap:wrap}
-.top nav{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;font-weight:700}
-.top nav a{text-decoration:none}
-.sitefoot{border-top:2px solid var(--line);margin-top:18px;padding:12px 0 22px;font-size:13px;color:var(--sub)}
-.sitefoot .wrap{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
-.sitefoot a{text-decoration:none}
-h1{font-size:clamp(24px,4vw,36px);font-weight:800;margin:8px 0 4px}
-h1 em{font-style:normal;color:var(--red)}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:s}
-.how li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 10px 8px 42px;position:relative;font-size:14px;font-weight:700;line-height:1.35;counter-increment:s}
-.how li::before{content:counter(s);position:absolute;left:10px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
-@media(max-width:560px){.how li{font-size:13px;padding-left:38px}}
-</style>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/">キッズメニュー</a><a href="/nuriwake/">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
-<div class="wrap">
-  <h1>キッズメニューが<em>安い</em>お店MAP</h1>
-  <ol class="how"><li>場所を選ぶ</li><li>安い店が並ぶ</li><li>押して「ここへ行く」</li></ol>
-</div>
+<main>
+<section class="wrap hero">
+  <h1>子どもの外食、いちばん安いのはどこ？</h1>
+  <p>福岡市南区・中央区・博多区・城南区と春日市・那珂川市・大野城市にある、<span id="nChain">23</span>チェーン<span id="nStore">162</span>店のキッズメニューを値段順に並べました。札を押すとそのお店だけを地図に出します。</p>
 
-<style>
-.pick{margin-top:12px}
-.pick h2{font-size:19px;margin-bottom:8px}
-.gps{width:100%;min-height:58px;border-radius:16px;border:0;background:var(--me);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 3px 0 #0d4fa8}
-.gps svg{width:24px;height:24px}
-.gps[aria-busy=true]{opacity:.7}
-.or{display:flex;align-items:center;gap:10px;margin:12px 0 8px;color:var(--sub);font-size:14px;font-weight:700}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.wards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media(max-width:560px){.wards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.wd{min-height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);font-weight:800;font-size:16px;cursor:pointer;line-height:1.2;padding:4px}
-.wd small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
-.wd[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.wd[aria-pressed=true] small{color:inherit}
-.msg{margin:8px 0 0;font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--yel) 22%,var(--paper));display:none}
-.msg.show{display:block}
-.msg button{border:0;background:none;text-decoration:underline;font-weight:800;cursor:pointer;padding:0}
-</style>
-<section class="wrap pick" id="pick">
-  <h2>どこで探す？</h2>
-  <button class="gps" id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg><span id="gpsT">現在地から探す</span></button>
-  <p class="msg" id="msg"></p>
-  <div class="or">または区・市を選ぶ</div>
-  <div class="wards" id="wards"></div>
+  <div class="ruler" id="ruler" aria-label="キッズメニューの最安値の並び"><div class="inner"><div class="tags" id="tags"></div><div class="axis" id="axis"></div></div></div>
+  <p class="rnote" id="rnote">それぞれのお店で、子ども向けメニューのいちばん安い値段（税込）です。</p>
+
+  <div class="where" id="pick">
+    <button class="gps" id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg><span id="gpsT">現在地の近くを探す</span></button>
+    <span class="wlabel">区・市で探す</span>
+    <div class="wards" id="wards"></div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
 </section>
 
-<style>
-.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
-@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
-.mapbox{position:sticky;top:8px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#eee}
-@media(max-width:860px){.mapbox{position:relative;top:0}}
-#map{height:min(62vh,620px)}
-@media(max-width:860px){#map{height:46vh;min-height:300px}}
-.leaflet-container{font:inherit}
-.pt{background:var(--c);color:#fff;font-weight:800;font-size:12px;line-height:1;padding:4px 6px;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 3px #0006;white-space:nowrap;transform:translate(-50%,-100%);position:absolute;left:0;top:0}
-.pt::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:5px solid transparent;border-top-color:var(--c)}
-.pt.u{color:#22263a}
-.pt.on{scale:1.35;z-index:9;outline:3px solid #22263a}
-.pt.far{opacity:.35}
-.me{width:18px;height:18px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 2px var(--me),0 2px 6px #0006}
-.mapnote{position:absolute;z-index:500;left:8px;right:8px;top:8px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;display:none}
-.mapnote.show{display:block}
-.wl{font-weight:800;font-size:14px;color:#22263a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
-</style>
-<style>
-.ctl{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-.seg{display:flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
-.seg button{flex:1;min-height:46px;border:0;background:var(--paper);font-weight:800;cursor:pointer;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.row::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0}
-.head h2{font-size:19px}
-.list{display:flex;flex-direction:column;gap:8px}
-.it{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.it.open{border-color:var(--ink)}
-.it>button{width:100%;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:0;background:none;cursor:pointer;text-align:left}
-.yen{font-weight:800;font-size:24px;line-height:1;white-space:nowrap}
-.yen small{font-size:12px;margin-left:1px}
-.yen.na{font-size:15px;color:var(--sub)}
-.nm{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
-.ad{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dist{text-align:right;font-weight:800;font-size:15px;white-space:nowrap}
-.dist small{display:block;font-size:12px;color:var(--sub);font-weight:500}
-.det{display:none;padding:0 14px 14px;border-top:1px dashed var(--line)}
-.it.open .det{display:block}
-.det ul{margin:8px 0;padding-left:1.1em}
-.bds{display:flex;flex-wrap:wrap;gap:6px}
-.bd{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--yel) 30%,var(--paper));white-space:nowrap}
-.tip{border-left:4px solid var(--yel);padding:2px 10px;margin:8px 0 0;font-size:14px}
-.acts{display:flex;gap:8px;margin-top:10px}
-.go{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:15px;border:0;cursor:pointer}
-.go.alt{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
-.more{min-height:48px;border-radius:14px;border:2px dashed var(--ink);background:none;font-weight:800;cursor:pointer}
-.empty{padding:20px;text-align:center;color:var(--sub);background:var(--paper);border-radius:16px;border:2px dashed var(--line)}
-</style>
 <section class="wrap res" id="res">
   <div class="mapbox"><div id="map" aria-label="お店の地図"></div><div class="mapnote" id="mapnote">地図の上で、いる場所をタップしてください</div></div>
   <div>
     <div class="ctl">
-      <div class="seg" id="sort"><button data-s="near" aria-pressed="false">近い順</button><button data-s="cheap" aria-pressed="true">安い順</button></div>
-      <div class="row" id="fP"></div>
-      <div class="row" id="fG"></div>
+      <div class="seg" id="sort"><button data-s="cheap" aria-pressed="true">安い順</button><button data-s="near" aria-pressed="false">近い順</button></div>
+      <label class="sel">予算<select id="fP"><option value="0">こだわらない</option><option value="300">300円まで</option><option value="400">400円まで</option><option value="500">500円まで</option></select></label>
+      <label class="sel">ジャンル<select id="fG"></select></label>
     </div>
-    <div class="head"><h2 id="lt">お店リスト</h2><span class="small" id="lc"></span></div>
-    <div class="list" id="list"></div>
+    <div class="head"><h2 id="lt">安い順</h2><span id="lc"></span></div>
+    <div id="list"></div>
   </div>
 </section>
 
-<style>
-.foot{margin:28px auto 40px}
-.foot h2{font-size:20px;margin:0 0 10px}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
-.tips div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
-.tips b{display:block}
-</style>
 <section class="wrap foot">
   <h2>もっと安くするコツ</h2>
-  <div class="tips">
-    <div><b>3歳以下はドリンク無料の店が多い</b>ジョイフル・ガスト・サイゼリヤは3歳まで無料。4歳からは100〜150円くらい。</div>
-    <div><b>アプリの半額クーポンを待つ</b>ガストとジョイフルは長期休みの前後にキッズメニュー半額クーポンをよく出します。</div>
-    <div><b>すき家は100円引きクーポン</b>アプリのクーポンでお子様牛丼が170円になった月もありました。</div>
-    <div><b>大人も頼めるお子様セット</b>牧のうどんのお子様セットや、はま寿司のはまっこセットは年齢制限なし。</div>
-  </div>
-  <p class="small" style="margin-top:14px">値段は2026年12月5日時点で集めた店内の税込価格です。店舗や時期で変わるので、行く前に店頭や公式アプリで確かめてください。店の位置はOpenStreetMap（© OpenStreetMap contributors、2026年12月取得）、区・市の境界は国勢調査の町丁目境界をもとにしています。載っていない店もあります。距離は直線距離です。</p>
-  <p class="small"><a href="/">福岡のまちしらべ。トップへ</a> ・ <a href="/privacy.html">プライバシーポリシー</a>　現在地はこの画面の中だけで使い、どこにも送信しません。</p>
+  <ul class="tips">
+    <li><b>3歳以下はドリンク無料の店が多い</b>ジョイフル・ガスト・サイゼリヤは3歳まで無料。4歳からは100〜150円くらい。</li>
+    <li><b>アプリの半額クーポンを待つ</b>ガストとジョイフルは長期休みの前後にキッズメニュー半額クーポンをよく出します。</li>
+    <li><b>すき家は100円引きクーポン</b>アプリのクーポンでお子様牛丼が170円になった月もありました。</li>
+    <li><b>大人も頼めるお子様セット</b>牧のうどんのお子様セットや、はま寿司のはまっこセットは年齢制限なし。</li>
+  </ul>
+  <p class="small" style="margin-top:22px">値段は2026年12月5日時点で集めた店内の税込価格です。店舗や時期で変わるので、行く前に店頭や公式アプリで確かめてください。店の位置はOpenStreetMap（© OpenStreetMap contributors、2026年12月取得）、区・市の境界は国勢調査の町丁目境界をもとにしています。載っていない店もあります。距離は直線距離です。現在地はこの画面の中だけで使い、どこにも送信しません。</p>
 </section>
+</main>
+
 <footer class="sitefoot"><div class="wrap"><span>© 福岡のまちしらべ。（運営：ちよすけラボ）</span><span><a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/about.html#contact">お問い合わせ</a> ・ <a href="/terms.html">利用規約・出典</a></span></div></footer>
 
 <script src="/vendor/leaflet/leaflet.js"></script>
@@ -197,79 +221,93 @@ const C=[
  {id:"bdon",n:"びっくりドンキー",g:"fam",p:null,pl:"要確認",toy:true,m:["ぶ〜ちゃんのお子様ランチ（価格は店頭で確認）"],b:["おもちゃ付"],t:"",s:"要確認"}
 ];
 const G={fam:["ファミレス","#e8412c",0],udon:["うどん・麺","#f3b300",1],don:["牛丼・定食","#9a5a2c",0],sushi:["回転寿司","#1f6fd1",0],ff:["バーガー","#d81b72",0]};
+
 const CM=Object.fromEntries(C.map(c=>[c.id,c]));
-const WARDS=[["南区"],["中央区"],["博多区"],["城南区"],["春日市"],["那珂川市"],["大野城市"]];
-let S=[],WG=null,me=null,ward=null,sort="cheap",fP=0,fG="all",shown=30,openI=null,pickMode=false;
+const WARDS=["南区","中央区","博多区","城南区","春日市","那珂川市","大野城市"];
+let S=[],WG=null,me=null,ward=null,sort="cheap",fP=0,fG="all",chain=null,shown=12,openK=null,pickMode=false;
 try{const v=JSON.parse(localStorage.getItem("kidsmenu")||"{}");ward=v.w||null;fP=v.p||0;fG=v.g||"all"}catch(e){}
 const save=()=>{try{localStorage.setItem("kidsmenu",JSON.stringify({w:ward,p:fP,g:fG}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// map
+const col=c=>G[c.g][1], fg=c=>G[c.g][2]?"#1b1f3b":"#fff";
+
 const map=L.map("map",{zoomControl:true,tap:true}).setView([33.556,130.425],13);
 L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> | 店舗 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
 const wardLayer=L.layerGroup().addTo(map),pinLayer=L.layerGroup().addTo(map);let meMk=null,meCirc=null;
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function inRing(p,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>p[1])!=(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))c=!c}return c}
 function wardOf(la,lo){for(const f of WG.features){const g=f.geometry,ps=g.type==="Polygon"?[g.coordinates]:g.coordinates;if(ps.some(pl=>inRing([lo,la],pl[0])))return f.properties.n}return null}
-function drawWards(){wardLayer.clearLayers();WG.features.forEach(f=>{const on=f.properties.n===ward;const l=L.geoJSON(f,{style:{color:on?"#e8412c":"#22263a",weight:on?3:1.2,opacity:on?.9:.45,fillColor:"#e8412c",fillOpacity:on?.06:0,dashArray:on?null:"4 4"},interactive:false});wardLayer.addLayer(l);
+function drawWards(){wardLayer.clearLayers();WG.features.forEach(f=>{const on=f.properties.n===ward;const l=L.geoJSON(f,{style:{color:on?"#e23d28":"#1b1f3b",weight:on?3:1,opacity:on?.9:.4,fillColor:"#e23d28",fillOpacity:on?.05:0,dashArray:on?null:"3 4"},interactive:false});wardLayer.addLayer(l);
  const c=l.getBounds().getCenter();if(!ward||on)wardLayer.addLayer(L.marker(c,{icon:L.divIcon({className:"",html:`<div class="wl" style="transform:translate(-50%,-50%)">${f.properties.n}</div>`}),interactive:false}))})}
-// state helpers
-const ok=s=>{const c=CM[s[0]];return (fG==="all"||c.g===fG)&&(!fP||(c.p!=null&&c.p<=fP))};
-function rows(){let r=S.map((s,i)=>({s,i,c:CM[s[0]],d:me?hav(me,[s[1],s[2]]):null})).filter(x=>ok(x.s));
- if(ward&&!(me&&sort==="near"))r=r.filter(x=>x.s[3]===ward);
- if(sort==="near"&&me)r.sort((a,b)=>a.d-b.d);else r.sort((a,b)=>(a.c.p??9e3)-(b.c.p??9e3)||(a.d??0)-(b.d??0));
- return r}
+
+/* ものさし */
+function drawRuler(){const pr=C.filter(c=>c.p!=null).sort((a,b)=>a.p-b.p),lo=100,hi=650,X=p=>((p-lo)/(hi-lo)*100);
+ const lanes=[];const placed=pr.map((c,k)=>{const x=X(c.p),w=c.n.length*1.15+3.6;let lane=0;while(lanes[lane]!=null&&lanes[lane]>x-w/2)lane++;lanes[lane]=x+w/2;return{c,x,lane,k}});
+ const maxL=Math.max(...placed.map(p=>p.lane))+1;$("tags").style.setProperty("--h",(maxL*30+14)+"px");
+ $("tags").innerHTML=placed.map(({c,x,lane,k})=>`<button class="tag" data-c="${c.id}" aria-pressed="false" style="left:${x}%;--c:${col(c)};--fg:${fg(c)};--stem:${10+lane*30}px;--k:${k}" title="${esc(c.n)} ${c.p}円〜"><b>${esc(c.n)} ${c.p}</b><i></i></button>`).join("");
+ $("axis").innerHTML=[100,200,300,400,500,600].map(v=>`<span class="tick" style="left:${X(v)}%">${v}円</span>`).join("");
+ const n=C.filter(c=>c.p==null).map(c=>c.n);
+ if(n.length)$("rnote").insertAdjacentHTML("beforeend",` 値段の決まったキッズメニューがない店（${n.map(esc).join("・")}）はリストに入れています。`);
+ requestAnimationFrame(()=>$("ruler").classList.add("go"))}
+$("tags").onclick=e=>{const b=e.target.closest(".tag");if(!b)return;chain=chain===b.dataset.c?null:b.dataset.c;openK=chain;shown=12;render();
+ if(chain){const pts=S.filter(s=>s[0]===chain&&(!ward||s[3]===ward));if(pts.length)map.fitBounds(pts.map(s=>[s[1],s[2]]),{padding:[30,30],maxZoom:15})}};
+
+const ok=s=>{const c=CM[s[0]];return (fG==="all"||c.g===fG)&&(!fP||(c.p!=null&&c.p<=fP))&&(!chain||s[0]===chain)};
+function stores(){let r=S.map((s,i)=>({s,i,c:CM[s[0]],d:me?hav(me,[s[1],s[2]]):null})).filter(x=>ok(x.s));
+ if(ward&&!(me&&sort==="near"))r=r.filter(x=>x.s[3]===ward);return r}
 function fmtD(d){if(d==null)return"";const m=d*1000;const w=Math.max(1,Math.round(m*1.25/80)),car=Math.max(1,Math.round(d*1.4/25*60));return `${d<1?Math.round(m/10)*10+"m":d.toFixed(1)+"km"}<small>${d<1.6?"徒歩"+w+"分":"車"+car+"分"}</small>`}
-function render(){const r=rows();const vis=new Set(r.map(x=>x.i));
+const gmap=x=>`https://www.google.com/maps/dir/?api=1&destination=${x.s[1]},${x.s[2]}&travelmode=${x.d!=null&&x.d<1.6?"walking":"driving"}`;
+const storeLi=x=>`<li><span>${esc(x.s[3])} ${esc(x.s[4])}</span><span class="d">${fmtD(x.d)}</span><span><button class="lk zm" data-z="${x.i}">地図</button> <a class="lk go" target="_blank" rel="noopener" href="${gmap(x)}">ここへ行く</a></span></li>`;
+function detail(c,list){return `<div class="det"><ul class="menu">${c.m.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>${c.b.length?`<div class="bds">${c.b.map(b=>`<span class="bd">${esc(b)}</span>`).join("")}</div>`:""}${c.t?`<p class="tip">${esc(c.t)}</p>`:""}<p class="when">価格の時点：${esc(c.s)}</p>${list?`<ul class="stores">${list}</ul>`:""}</div>`}
+function render(){const r=stores();
  pinLayer.clearLayers();
- r.forEach(x=>{const c=x.c,col=G[c.g][1];const mk=L.marker([x.s[1],x.s[2]],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pt${G[c.g][2]?" u":""}${openI===x.i?" on":""}" style="--c:${col}">${c.p!=null?c.p:"—"}</div>`}),zIndexOffset:openI===x.i?1000:-(c.p??900)});
-  mk.on("click",()=>{toggle(x.i,true)});pinLayer.addLayer(mk)});
- const n=r.length;const lim=r.slice(0,shown);
- $("lt").textContent=(sort==="near"&&me)?"現在地から近い順":(ward?`${ward}の安い順`:"安い順");
- $("lc").textContent=`${n}店`;
- $("list").innerHTML=n?lim.map(x=>{const c=x.c,s=x.s,col=G[c.g][1];
-  return `<div class="it${openI===x.i?" open":""}" id="it${x.i}"><button data-i="${x.i}" aria-expanded="${openI===x.i}"><span class="yen${c.p==null?" na":""}">${c.p!=null?c.p+"<small>円〜</small>":esc(c.pl)}</span><span><span class="nm"><span class="dot" style="background:${col}"></span>${esc(c.n)}</span><span class="ad">${esc(s[3])} ${esc(s[4])}${c.toy?"・おもちゃ付":""}</span></span><span class="dist">${fmtD(x.d)}</span></button>
-  <div class="det"><ul>${c.m.map(m=>`<li>${esc(m)}</li>`).join("")}</ul><div class="bds">${c.b.map(b=>`<span class="bd">${esc(b)}</span>`).join("")}</div>${c.t?`<p class="tip">${esc(c.t)}</p>`:""}<p class="small" style="margin:6px 0 0">価格の時点：${esc(c.s)}</p>
-  <div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s[1]},${s[2]}&travelmode=${x.d!=null&&x.d<1.6?"walking":"driving"}">ここへ行く</a><button class="go alt" data-z="${x.i}">地図で見る</button></div></div></div>`}).join("")+(n>shown?`<button class="more" id="more">もっと見る（残り${n-shown}店）</button>`:"")
-  :`<div class="empty">条件に合うお店がありません。予算やジャンルをゆるめてください。</div>`;
- const mb=$("more");if(mb)mb.onclick=()=>{shown+=30;render()};
- document.querySelectorAll("#sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sort));
- document.querySelectorAll("#wards .wd").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===ward&&!(me&&sort==="near")));
- document.querySelectorAll("#fP .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===fP));
- document.querySelectorAll("#fG .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===fG));
+ r.forEach(x=>{const c=x.c;const mk=L.marker([x.s[1],x.s[2]],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pt${G[c.g][2]?" u":""}${openK===c.id||openK==="s"+x.i?" on":""}" style="--c:${col(c)}">${c.p!=null?c.p:"—"}</div>`}),zIndexOffset:-(c.p??900)});
+  mk.on("click",()=>{if(sort==="near"&&me){openK="s"+x.i}else{openK=c.id}render();const el=$("k-"+openK);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})});pinLayer.addLayer(mk)});
+ const near=sort==="near"&&me;let html="",n=0;
+ if(near){r.sort((a,b)=>a.d-b.d);n=r.length;
+  html=r.slice(0,shown).map(x=>{const c=x.c,k="s"+x.i;return `<div class="ch${openK===k?" open":""}" id="k-${k}"><button data-k="${k}" aria-expanded="${openK===k}"><span class="yen${c.p==null?" na":""}">${c.p!=null?c.p+"<small>円〜</small>":esc(c.pl)}</span><span><span class="nm"><span class="sw" style="--c:${col(c)}"></span>${esc(c.n)}</span><span class="sub">${esc(x.s[3])} ${esc(x.s[4])}${c.toy?"・おもちゃ付":""}</span></span><span class="cnt"><b class="num">${fmtD(x.d).replace(/<small>.*<\/small>/,"")}</b>${fmtD(x.d).match(/<small>(.*)<\/small>/)[1]}</span></button>${detail(c,storeLi(x))}</div>`}).join("")}
+ else{const by={};r.forEach(x=>{(by[x.s[0]]||=[]).push(x)});const ks=Object.keys(by).sort((a,b)=>(CM[a].p??9e3)-(CM[b].p??9e3));n=ks.length;
+  html=ks.slice(0,shown).map(k=>{const c=CM[k],L2=by[k];if(me)L2.sort((a,b)=>a.d-b.d);const nearest=me?L2[0].d:null;
+   const sub=c.m[0].replace(/（.*?）/g,"");
+   return `<div class="ch${openK===k?" open":""}" id="k-${k}"><button data-k="${k}" aria-expanded="${openK===k}"><span class="yen${c.p==null?" na":""}">${c.p!=null?c.p+"<small>円〜</small>":esc(c.pl)}</span><span><span class="nm"><span class="sw" style="--c:${col(c)}"></span>${esc(c.n)}</span><span class="sub">${esc(sub)}${c.toy?"・おもちゃ付":""}</span></span><span class="cnt"><b class="num">${L2.length}店</b>${nearest!=null?"いちばん近い "+fmtD(nearest).replace(/<small>.*<\/small>/,""):(ward?ward+"の店舗数":"全エリアの店舗数")}</span></button>${detail(c,L2.map(storeLi).join(""))}</div>`}).join("")}
+ $("lt").textContent=near?"現在地から近い順":`${ward?ward+"の":""}${chain?CM[chain].n:"お店"}を安い順に`;
+ $("lc").innerHTML=(near?`${n}店`:`${n}チェーン・${r.length}店`)+(chain?` <button class="clr" id="clr">ほかのお店も見る</button>`:"");
+ const cl=$("clr");if(cl)cl.onclick=()=>{chain=null;openK=null;render()};
+ $("list").innerHTML=n?html+(n>shown?`<button class="more" id="more">続きを表示（あと${n-shown}${near?"店":"チェーン"}）</button>`:"")
+  :`<p class="empty">条件に合うお店がありません。<button id="reset">予算とジャンルを元に戻す</button></p>`;
+ const mb=$("more");if(mb)mb.onclick=()=>{shown+=12;render()};
+ const rs=$("reset");if(rs)rs.onclick=()=>{fP=0;fG="all";chain=null;$("fP").value=0;$("fG").value="all";save();render()};
+ document.querySelectorAll("#sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(near?"near":"cheap")));
+ document.querySelectorAll("#wards .wd").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.w||null)===ward&&!near));
+ document.querySelectorAll(".tag").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.c===chain);const c=CM[b.dataset.c];b.classList.toggle("dim",!!chain&&b.dataset.c!==chain||(fG!=="all"&&c.g!==fG)||(fP&&c.p>fP))});
 }
-function toggle(i,fromMap){openI=openI===i&&!fromMap?null:i;const r=rows();const pos=r.findIndex(x=>x.i===i);if(pos>=shown)shown=pos+1;render();
- if(openI!=null){const el=$("it"+i);if(el&&fromMap)el.scrollIntoView({behavior:"smooth",block:"center"})}}
 $("list").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(z){const s=S[+z.dataset.z];map.setView([s[1],s[2]],17);$("map").scrollIntoView({behavior:"smooth",block:"center"});return}
- const b=e.target.closest("button[data-i]");if(b)toggle(+b.dataset.i,false)});
-// controls
-$("fP").innerHTML=[[0,"予算：すべて"],[300,"300円まで"],[400,"400円まで"],[500,"500円まで"]].map(([v,l])=>`<button class="chip" data-p="${v}">${l}</button>`).join("");
-$("fG").innerHTML=[["all","すべてのお店",""],...Object.entries(G).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button class="chip" data-g="${k}">${c?`<span class="dot" style="background:${c}"></span>`:""}${l}</button>`).join("");
-$("fP").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fP=+b.dataset.p;shown=30;openI=null;save();render()};
-$("fG").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fG=b.dataset.g;shown=30;openI=null;save();render()};
-$("sort").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="near"&&!me){askLoc();return}sort=b.dataset.s;shown=30;openI=null;render();if(sort==="near"&&me)map.setView(me,15)};
-$("wards").onclick=e=>{const b=e.target.closest(".wd");if(!b)return;selectWard(b.dataset.w)};
-function selectWard(w){ward=w;sort="cheap";shown=30;openI=null;save();drawWards();render();const f=WG.features.find(f=>f.properties.n===w);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[10,10]});$("res").scrollIntoView({behavior:"smooth"})}
-// location
+ const b=e.target.closest("button[data-k]");if(b){openK=openK===b.dataset.k?null:b.dataset.k;render()}});
+$("fG").innerHTML=[["all","すべて"],...Object.entries(G).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("fP").value=fP;$("fG").value=fG;
+$("fP").onchange=e=>{fP=+e.target.value;shown=12;openK=null;save();render()};
+$("fG").onchange=e=>{fG=e.target.value;shown=12;openK=null;save();render()};
+$("sort").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="near"&&!me){askLoc();return}sort=b.dataset.s;shown=12;openK=null;render();if(sort==="near"&&me)map.setView(me,15)};
+$("wards").onclick=e=>{const b=e.target.closest(".wd");if(!b)return;selectWard(b.dataset.w||null)};
+function selectWard(w){ward=w;sort="cheap";shown=12;openK=null;save();drawWards();render();if(w){const f=WG.features.find(f=>f.properties.n===w);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[10,10]})}else map.fitBounds(L.geoJSON(WG).getBounds());$("res").scrollIntoView({behavior:"smooth"})}
 function msg(t){const m=$("msg");m.innerHTML=t;m.classList.toggle("show",!!t)}
-function setMe(la,lo,acc){me=[la,lo];if(!meMk){meMk=L.marker(me,{icon:L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],html:'<div class="me"></div>'}),zIndexOffset:2000}).addTo(map);meCirc=L.circle(me,{radius:acc||50,color:"#1a73e8",weight:1,fillOpacity:.1,interactive:false}).addTo(map)}else{meMk.setLatLng(me);meCirc.setLatLng(me).setRadius(acc||50)}
- const w=wardOf(la,lo);ward=w||ward;sort="near";shown=30;openI=null;drawWards();render();map.setView(me,15);
- $("gpsT").textContent="現在地を更新";msg(w?`現在地：<b>${w}</b>。近い順に並べました。`:"現在地はこの地図の範囲外のようです。範囲内のお店を近い順に並べました。");$("res").scrollIntoView({behavior:"smooth"})}
+function setMe(la,lo,acc){me=[la,lo];if(!meMk){meMk=L.marker(me,{icon:L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],html:'<div class="me"></div>'}),zIndexOffset:2000}).addTo(map);meCirc=L.circle(me,{radius:acc||50,color:"#1a6fe0",weight:1,fillOpacity:.1,interactive:false}).addTo(map)}else{meMk.setLatLng(me);meCirc.setLatLng(me).setRadius(acc||50)}
+ const w=wardOf(la,lo);ward=w||ward;sort="near";shown=12;openK=null;drawWards();render();map.setView(me,15);
+ $("gpsT").textContent="現在地を更新";msg(w?`現在地は${w}です。近いお店から並べました。`:"現在地はこの地図の範囲外のようです。範囲内のお店を近い順に並べました。");$("res").scrollIntoView({behavior:"smooth"})}
 function askLoc(){if(!navigator.geolocation){manual("この端末では位置情報が使えません。");return}
  const b=$("gps");b.setAttribute("aria-busy","true");$("gpsT").textContent="現在地を確認中…";
  navigator.geolocation.getCurrentPosition(p=>{b.removeAttribute("aria-busy");setMe(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},
-  err=>{b.removeAttribute("aria-busy");$("gpsT").textContent="現在地から探す";manual(err.code===1?"位置情報が許可されませんでした。ブラウザの設定で許可するか、":"現在地がうまく取れませんでした。")},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+  err=>{b.removeAttribute("aria-busy");$("gpsT").textContent="現在地の近くを探す";manual(err.code===1?"位置情報が許可されていません。ブラウザの設定で許可するか、":"現在地を取得できませんでした。")},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
 function manual(t){msg(`${t}<button id="mbtn">地図をタップして場所を指定</button>できます。`);$("mbtn").onclick=()=>{pickMode=true;$("mapnote").classList.add("show");$("map").scrollIntoView({behavior:"smooth",block:"center"})}}
 map.on("click",e=>{if(!pickMode)return;pickMode=false;$("mapnote").classList.remove("show");setMe(e.latlng.lat,e.latlng.lng,30)});
 $("gps").onclick=askLoc;
-// load
 Promise.all([fetch("stores.json").then(r=>r.json()),fetch("wards.json").then(r=>r.json())]).then(([s,w])=>{S=s;WG=w;
  const cnt={};S.forEach(x=>cnt[x[3]]=(cnt[x[3]]||0)+1);
- $("wards").innerHTML=WARDS.map(([n])=>`<button class="wd" data-w="${n}">${n}<small>${cnt[n]||0}店</small></button>`).join("")+`<button class="wd" data-w="">ぜんぶ<small>${S.length}店</small></button>`;
- $("wards").querySelector('[data-w=""]').onclick=e=>{e.stopPropagation();ward=null;sort=me?sort:"cheap";save();drawWards();render();map.fitBounds(L.geoJSON(WG).getBounds());$("res").scrollIntoView({behavior:"smooth"})};
- drawWards();render();
+ $("nChain").textContent=C.length;$("nStore").textContent=S.length;
+ $("wards").innerHTML=WARDS.map(n=>`<button class="wd" data-w="${n}">${n}<small>${cnt[n]||0}</small></button>`).join("")+`<button class="wd" data-w="">すべて<small>${S.length}</small></button>`;
+ drawRuler();drawWards();render();
  if(ward){const f=WG.features.find(f=>f.properties.n===ward);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[10,10]})}else map.fitBounds(L.geoJSON(WG).getBounds())
-}).catch(()=>{$("list").innerHTML='<div class="empty">データを読み込めませんでした。ページを再読み込みしてください。</div>'});
+}).catch(()=>{$("list").innerHTML='<p class="empty">お店のデータを読み込めませんでした。ページを再読み込みしてください。</p>'});
 }
 </script>
 </body>
