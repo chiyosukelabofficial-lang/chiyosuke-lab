@@ -12,97 +12,87 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7051674943158450"
      crossorigin="anonymous"></script>
 </head>
-<body>
+<body class="home">
 <header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">福岡のまちしらべ。</a><nav><a href="/area/">エリア</a><a href="/kouku/">小学校区</a><a href="/line/">駅・路線</a><a href="/kids-menu/">キッズメニュー</a><a href="/nuriwake/">色分けツール</a><a href="/articles/">解説</a></nav></div></header>
 <style>
-.hb h1{font-size:clamp(34px,5vw,54px)}
-.hb .sub{font-size:clamp(18px,2.4vw,24px);font-weight:900;color:var(--deep-ink);margin:0 0 12px}
-.goal{margin-top:-34px;position:relative;z-index:2}
-.goal h2{font-size:20px;margin:0 0 10px;color:var(--deep-ink)}
-.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.gg{grid-template-columns:minmax(0,1fr)}.goal{margin-top:-26px}.hb .hero-art{display:none}.hb .hero-grid{padding-block:34px 50px}}
-.gc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
-.gc .q{font-size:13px;font-weight:700;color:var(--accent-2)}
-.gc h3{margin:0;font-size:19px;line-height:1.35}
-.gc p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
-.gc .lk{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}
-.gc .lk a,.gc .btn{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
-.gc .lk a:hover,a.gc:hover .btn{background:var(--accent);color:var(--accent-ink)}
-.gc .lk small{font-weight:500;color:var(--muted)}
-.quick{margin:26px 0 6px}
-.quick h2{font-size:18px;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{min-height:40px;display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;font-size:14px}
-.chips a:hover{border-color:var(--accent);color:var(--accent-2)}
+.hm-hero{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.hm-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px 48px;align-items:center;padding-block:56px 48px}
+.hm-hero h1{font-family:var(--f-head);font-weight:900;font-size:clamp(32px,4.4vw,52px);line-height:1.3;letter-spacing:.03em;margin:0 0 20px;word-break:auto-phrase}
+.hm-hero p{color:var(--muted);font-size:16.5px;max-width:30em;margin:0}
+.hm-hero figure{margin:0;justify-self:end;width:min(460px,100%)}
+.hm-hero img{display:block;width:100%;height:auto}
+.hm-hero figcaption{font-size:12.5px;color:var(--muted);text-align:right;margin-top:6px}
+@media(max-width:820px){.hm-hero .wrap{grid-template-columns:1fr;padding-block:36px 30px}.hm-hero figure{justify-self:center;width:min(340px,86%)}}
+.hm h2{font-family:var(--f-head);font-weight:900;font-size:clamp(22px,2.6vw,28px);margin:64px 0 6px}
+.hm .intro{color:var(--muted);margin:0 0 18px;max-width:40em}
+/* 地名索引 */
+.idx{display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid var(--ink)}
+.idx>h3{margin:0;padding:16px 0;font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.idx ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-bottom:1px solid var(--rule)}
+.idx li a{display:flex;flex-direction:column;padding:12px 12px 12px 0;text-decoration:none;color:var(--ink)}
+.idx .pl{font-family:var(--f-head);font-weight:900;font-size:21px;line-height:1.3}
+.idx .pn,.idx .ph{font-size:12.5px;color:var(--muted);line-height:1.5}
+.idx li a:hover .pl{color:var(--ai);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:640px){.idx{grid-template-columns:1fr}.idx>h3{border-bottom:0;padding:14px 0 0}.idx ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* しらべ方 */
+.ways{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ways a{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.ways .ct{font-family:var(--f-head);font-weight:900;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.ways .ct small{font-size:15px;margin-left:3px}
+.ways b{font-size:19px;display:block}
+.ways span.d{color:var(--muted);font-size:14.5px}
+.ways a:hover b{color:var(--ai);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.ways a{grid-template-columns:1fr}.ways .ct{font-size:30px}}
+/* ツール */
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+.tl a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;background:var(--sheet);border:1px solid var(--rule);padding:18px;text-decoration:none;color:var(--ink)}
+.tl a:hover{border-color:var(--ink)}
+.tl .th{aspect-ratio:1;display:grid;place-items:center;background:var(--paper)}
+.tl .th img{width:100%;height:100%;object-fit:contain}
+.tl b{display:block;font-size:19px;margin-bottom:4px}
+.tl span.d{color:var(--muted);font-size:14.5px;display:block}
+.yen-mini{font-family:var(--f-head);font-weight:900;font-size:30px;line-height:1.1;color:var(--shu);text-align:center}
+.yen-mini small{display:block;font-family:var(--f-body);font-size:11px;color:var(--muted);font-weight:700}
+/* 記事 */
+.arts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);columns:2 22em;column-gap:40px}
+.arts li{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.arts a{display:block;padding:14px 0;text-decoration:none;color:var(--ink);font-weight:700}
+.arts a:hover{color:var(--ai);text-decoration:underline}
+.more{margin:14px 0 0;font-size:14.5px}
+.safe{margin-top:64px;border-left:3px solid var(--ai);background:var(--sheet);padding:18px 22px;color:var(--muted);font-size:14.5px}
+.safe b{color:var(--ink);display:block;margin-bottom:2px}
 </style>
-<section class="hero-band hb">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>福岡のまちしらべ。</h1>
-      <p class="sub">住む・出かける・調べるを、地図で。</p>
-      <p>福岡都市圏の区・市、小学校区、駅のまわりの人口や世帯を地図で読み解くレポートと、暮らしや仕事に使える無料の地図ツールを集めています。登録はいりません。</p>
-    </div>
-    <figure class="hero-art"><img src="/hero-map.png" alt="福岡都市圏の地図を色分けしたイメージ"></figure>
+<section class="hm-hero"><div class="wrap">
+  <div><h1>福岡のまちを、<br>数字と地図で<wbr>しらべる。</h1>
+  <p>福岡都市圏の23の区・市町、146の小学校区、122の駅について、そこに住む人と世帯の数を町丁目の地図で読み解いています。暮らしや仕事に使える無料の地図ツールもあります。登録はいりません。</p></div>
+  <figure><img src="/hero-map.png" alt="福岡都市圏の町丁目を人口密度で色分けした地図" width="460" height="454"><figcaption>福岡都市圏2,839の町丁目。令和2年国勢調査より</figcaption></figure>
+</div></section>
+<main class="wrap hm">
+  <h2>まちの索引</h2>
+  <p class="intro">地名を選ぶと、その区・市町のエリアレポートを開きます。人口と1世帯あたりの人数は2020年国勢調査の値です。</p>
+  <div class="idx"><h3>福岡市の7区</h3><ul><li><a href="/area/fukuoka-higashi.html"><span class="pl">東区</span><span class="pn num">322,503人</span><span class="ph num">2.06人/世帯</span></a></li><li><a href="/area/fukuoka-hakata.html"><span class="pl">博多区</span><span class="pn num">252,034人</span><span class="ph num">1.63人/世帯</span></a></li><li><a href="/area/fukuoka-chuo.html"><span class="pl">中央区</span><span class="pn num">205,501人</span><span class="ph num">1.61人/世帯</span></a></li><li><a href="/area/fukuoka-minami.html"><span class="pl">南区</span><span class="pn num">265,583人</span><span class="ph num">2.06人/世帯</span></a></li><li><a href="/area/fukuoka-nishi.html"><span class="pl">西区</span><span class="pn num">212,577人</span><span class="ph num">2.22人/世帯</span></a></li><li><a href="/area/fukuoka-jonan.html"><span class="pl">城南区</span><span class="pn num">132,864人</span><span class="ph num">1.97人/世帯</span></a></li><li><a href="/area/fukuoka-sawara.html"><span class="pl">早良区</span><span class="pn num">221,328人</span><span class="ph num">2.20人/世帯</span></a></li></ul><h3>周辺の市</h3><ul><li><a href="/area/chikushino.html"><span class="pl">筑紫野市</span><span class="pn num">103,311人</span><span class="ph num">2.47人/世帯</span></a></li><li><a href="/area/kasuga.html"><span class="pl">春日市</span><span class="pn num">111,023人</span><span class="ph num">2.39人/世帯</span></a></li><li><a href="/area/onojo.html"><span class="pl">大野城市</span><span class="pn num">102,085人</span><span class="ph num">2.39人/世帯</span></a></li><li><a href="/area/munakata.html"><span class="pl">宗像市</span><span class="pn num">97,095人</span><span class="ph num">2.37人/世帯</span></a></li><li><a href="/area/dazaifu.html"><span class="pl">太宰府市</span><span class="pn num">73,164人</span><span class="ph num">2.36人/世帯</span></a></li><li><a href="/area/koga.html"><span class="pl">古賀市</span><span class="pn num">58,786人</span><span class="ph num">2.49人/世帯</span></a></li><li><a href="/area/fukutsu.html"><span class="pl">福津市</span><span class="pn num">67,033人</span><span class="ph num">2.53人/世帯</span></a></li><li><a href="/area/itoshima.html"><span class="pl">糸島市</span><span class="pn num">98,877人</span><span class="ph num">2.62人/世帯</span></a></li><li><a href="/area/nakagawa.html"><span class="pl">那珂川市</span><span class="pn num">50,112人</span><span class="ph num">2.63人/世帯</span></a></li></ul><h3>周辺の町</h3><ul><li><a href="/area/umi.html"><span class="pl">宇美町</span><span class="pn num">37,671人</span><span class="ph num">2.67人/世帯</span></a></li><li><a href="/area/sasaguri.html"><span class="pl">篠栗町</span><span class="pn num">31,209人</span><span class="ph num">2.55人/世帯</span></a></li><li><a href="/area/shime.html"><span class="pl">志免町</span><span class="pn num">46,377人</span><span class="ph num">2.44人/世帯</span></a></li><li><a href="/area/sue.html"><span class="pl">須恵町</span><span class="pn num">28,628人</span><span class="ph num">2.62人/世帯</span></a></li><li><a href="/area/shingu.html"><span class="pl">新宮町</span><span class="pn num">32,927人</span><span class="ph num">2.64人/世帯</span></a></li><li><a href="/area/kasuya.html"><span class="pl">粕屋町</span><span class="pn num">48,190人</span><span class="ph num">2.42人/世帯</span></a></li><li><a href="/area/hisayama.html"><span class="pl">久山町</span><span class="pn num">9,068人</span><span class="ph num">2.77人/世帯</span></a></li></ul></div>
+
+  <h2>しらべ方</h2>
+  <ul class="ways">
+    <li><a href="/area/"><span class="ct num">23<small>エリア</small></span><span><b>区・市町のエリアレポート</b><span class="d">人口密度と世帯の大きさを、町丁目ごとの地図で比べます。</span></span></a></li>
+    <li><a href="/kouku/"><span class="ct num">146<small>校区</small></span><span><b>小学校区レポート</b><span class="d">福岡市の小学校区ごとに、含まれる町丁目と人口・世帯をまとめています。</span></span></a></li>
+    <li><a href="/line/"><span class="ct num">122<small>駅</small></span><span><b>駅・路線レポート</b><span class="d">駅から800mの範囲に住む人の数と、ファミリーの多い駅・単身の多い駅。</span></span></a></li>
+    <li><a href="/articles/"><span class="ct num">20<small>本</small></span><span><b>解説記事</b><span class="d">国勢調査の読み方や、地図の色分けで誤解させないコツなど。</span></span></a></li>
+  </ul>
+
+  <h2 id="tools">ツール</h2>
+  <div class="tl">
+    <a href="/nuriwake/"><span class="th"><img src="/hero-map.png" alt=""></span><span><b>ぬりわけMAP福岡</b><span class="d">顧客や物件の住所リストを読み込むと、2,839の町丁目ごとに件数や金額を色分けします。ファイルはブラウザの中だけで処理し、外部には送りません。</span></span></a>
+    <a href="/kids-menu/"><span class="th"><span class="yen-mini">152<small>円から</small></span></span><span><b>キッズメニューが安いお店MAP</b><span class="d">福岡の23チェーン・162店を、子ども向けメニューの値段順に地図で比べます。現在地から近いお店も探せます。</span></span></a>
   </div>
-</section>
-<main class="wrap">
-  <section class="goal" aria-labelledby="goalT">
-    <h2 id="goalT" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">何をしたいですか？</h2>
-    <div class="gg">
-      <div class="gc"><span class="q">住む街・引っ越し先を調べたい</span><h3>まちの人口と世帯を見る</h3><p>どんな人がどれくらい住んでいるかを、地図で比べられます。</p>
-        <div class="lk"><a href="/area/">区・市から <small>23エリア</small></a><a href="/kouku/">小学校区から <small>146校区</small></a><a href="/line/">駅・路線から <small>駅徒歩圏</small></a></div></div>
-      <a class="gc" href="/kids-menu/"><span class="q">子どもと安く外食したい</span><h3>キッズメニューが安いお店MAP</h3><p>現在地や区・市を選ぶと、近くのチェーン店を子どもメニューの安い順・近い順に並べます。</p><span class="lk"><span class="btn">マップを開く <small>→</small></span></span></a>
-      <a class="gc" href="/nuriwake/"><span class="q">仕事で住所データを地図にしたい</span><h3>ぬりわけMAP福岡</h3><p>顧客や物件の住所リストを読み込むと、町丁目ごとに件数を色分けします。データは送信されません。</p><span class="lk"><span class="btn">ツールを開く <small>→</small></span></span></a>
-      <a class="gc" href="/articles/"><span class="q">地図やデータの見方を知りたい</span><h3>解説記事</h3><p>色分け地図の読み方、集計単位の選び方、住所データの整え方など。</p><span class="lk"><span class="btn">記事を読む <small>→</small></span></span></a>
-    </div>
-  </section>
-  <section class="quick" aria-label="区・市からすぐ見る"><h2>区・市からすぐ見る</h2><div class="chips"><a href="/area/fukuoka-minami.html">南区</a><a href="/area/fukuoka-chuo.html">中央区</a><a href="/area/fukuoka-hakata.html">博多区</a><a href="/area/fukuoka-higashi.html">東区</a><a href="/area/fukuoka-jonan.html">城南区</a><a href="/area/fukuoka-sawara.html">早良区</a><a href="/area/fukuoka-nishi.html">西区</a><a href="/area/kasuga.html">春日市</a><a href="/area/onojo.html">大野城市</a><a href="/area/nakagawa.html">那珂川市</a><a href="/area/chikushino.html">筑紫野市</a><a href="/area/dazaifu.html">太宰府市</a><a href="/area/itoshima.html">糸島市</a><a href="/area/koga.html">古賀市</a><a href="/area/fukutsu.html">福津市</a><a href="/area/munakata.html">宗像市</a><a href="/area/kasuya.html">粕屋町</a><a href="/area/shime.html">志免町</a><a href="/area/sue.html">須恵町</a><a href="/area/shingu.html">新宮町</a><a href="/area/hisayama.html">久山町</a><a href="/area/sasaguri.html">篠栗町</a><a href="/area/umi.html">宇美町</a></div></section>
-  <h2 id="tools" class="sec-title">ツール</h2>
-  <div class="tools">
-    <a class="tool featured" href="/nuriwake/">
-      <span class="tool-art"><img src="/hero-map.png" alt=""></span>
-      <span class="tool-body">
-        <span class="tag">福岡都市圏 ・ 地図</span>
-        <h3>ぬりわけMAP福岡</h3>
-        <p>顧客・物件などの住所データを読み込むと、2,839の町丁目ごとに件数や金額を色分けします。町名・小学校区・中学校区・区単位での集計、スライサーでの絞り込み、エリアごとのグラフ分析ができます。</p>
-        <span class="go">ツールを開く →</span>
-      </span>
-    </a>
-    <a class="tool" href="/kids-menu/">
-      <span class="tag">福岡 ・ 子連れ外食</span>
-      <h3>キッズメニューが安いお店MAP</h3>
-      <p>現在地や区・市を選ぶと、近くのチェーン店を子ども向けメニューの安い順・近い順に並べます。ジョイフル・資さんうどんなど九州の店も。</p>
-      <span class="go">マップを開く →</span>
-    </a>
-    <div class="tool soon" aria-label="準備中">
-      <span class="tag">準備中</span>
-      <h3>次のツールを準備しています</h3>
-      <p>使ってみたい分析ツールのアイデアがあれば、運営者情報のページからお知らせください。</p>
-    </div>
-  </div>
-  <h2 class="sec-title">エリアレポート</h2>
-  <p>福岡都市圏23市区町の人口・世帯・人口密度を、町丁目ごとの地図で読み解くレポートです。<a href="/area/">23エリアの一覧を見る →</a>　<a href="/line/">路線別・駅別レポート →</a></p>
-  <div class="tools">
-    <a class="tool" href="/area/fukuoka-minami.html"><span class="tag">エリアレポート</span><h3>福岡市南区</h3><p>人口265,583人・1世帯あたり2.06人。町丁目別の人口密度と世帯の姿を地図で。</p><span class="go">レポートを読む →</span></a>
-    <a class="tool" href="/area/fukuoka-chuo.html"><span class="tag">エリアレポート</span><h3>福岡市中央区</h3><p>人口205,501人・1世帯あたり1.61人。町丁目別の人口密度と世帯の姿を地図で。</p><span class="go">レポートを読む →</span></a>
-    <a class="tool" href="/area/fukuoka-higashi.html"><span class="tag">エリアレポート</span><h3>福岡市東区</h3><p>人口322,503人・1世帯あたり2.06人。町丁目別の人口密度と世帯の姿を地図で。</p><span class="go">レポートを読む →</span></a>
-    <a class="tool" href="/area/kasuga.html"><span class="tag">エリアレポート</span><h3>春日市</h3><p>人口111,023人・1世帯あたり2.39人。町丁目別の人口密度と世帯の姿を地図で。</p><span class="go">レポートを読む →</span></a>
-  </div>
-  <h2 class="sec-title">小学校区レポート</h2>
-  <p>福岡市7区の小学校区146校区を、1校区1ページで紹介します。校区を構成する町丁目の人口・世帯と、世帯人員の地図から、それぞれの校区の姿を読み解きます。<a href="/kouku/">146校区の一覧を見る →</a></p>
-  <h2 class="sec-title">解説記事</h2>
-  <div class="tools">
-    <a class="tool" href="/articles/address-map-benefits.html"><span class="tag">解説記事</span><h3>住所データを地図で色分けすると何が分かるか</h3><p>表だけでは見えない分布の偏りと、営業・配布・拠点計画での活用例。</p><span class="go">記事を読む →</span></a>
-    <a class="tool" href="/articles/excel-address-cleanup.html"><span class="tag">解説記事</span><h3>Excelの住所リストを地図化する前の整え方</h3><p>表記ゆれ、全角・半角、重複。読み込む前に整えるポイントとチェックリスト。</p><span class="go">記事を読む →</span></a>
-    <a class="tool" href="/articles/area-analysis-units.html"><span class="tag">解説記事</span><h3>エリア分析の集計単位の選び方</h3><p>町丁目・校区・区で見える景色は変わる。目的別の使い分けを解説。</p><span class="go">記事を読む →</span></a>
-    <a class="tool" href="/articles/safe-local-analysis.html"><span class="tag">解説記事</span><h3>顧客データを外部に送らずに分析する方法</h3><p>ブラウザの中だけで処理する方式の仕組みと、ツール選びの確認ポイント。</p><span class="go">記事を読む →</span></a>
-  </div>
-  <h2 class="sec-title">データの扱いについて</h2>
-  <div class="box secure">
-    <span class="secure-ic" aria-hidden="true">🛡</span>
-    <p style="margin:0">ちよすけラボのツールは、読み込んだファイルをあなたのブラウザの中だけで処理します。ファイルの内容がサーバーに送られることはありません。社外秘の顧客データでも、安心して試せるように作っています。詳しくは<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-  </div>
+
+  <h2>新しい解説記事</h2>
+  <ul class="arts"><li><a href="/articles/household-size.html">世帯人員から街の性格を読む</a></li><li><a href="/articles/store-location.html">店舗の出店候補地をデータで絞る手順</a></li><li><a href="/articles/fukuoka-urban-suburb.html">福岡の都心と郊外で、世帯の姿はどう違うか</a></li><li><a href="/articles/density-pitfalls.html">人口密度の落とし穴</a></li><li><a href="/articles/railway-line.html">鉄道沿線でエリアを見る方法</a></li><li><a href="/articles/promotion-review.html">販促の効果を町丁目単位で振り返る方法</a></li></ul>
+  <p class="more"><a href="/articles/">解説記事をすべて見る</a></p>
+
+  <p class="safe"><b>データの扱いについて</b>ツールに読み込んだファイルは、あなたのブラウザの中だけで処理します。内容がサーバーに送られることはありません。社外秘の顧客データでも試せるように作っています。詳しくは<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
 </main>
 <footer class="site"><div class="wrap"><span>© 福岡のまちしらべ。（運営：ちよすけラボ）</span><span><a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/about.html#contact">お問い合わせ</a> ・ <a href="/terms.html">利用規約・出典</a></span></div></footer>
-</body></html>
+</body>
+</html>
