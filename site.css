@@ -101,3 +101,7 @@ footer.site a:hover{color:#fff}
   .tool-body{padding:0 22px 24px}
 }
 @media (max-width:600px){header.site nav{display:none}}
+
+/* テーブル横スクロール（スマホ幅対策） */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblwrap table{margin:0}
