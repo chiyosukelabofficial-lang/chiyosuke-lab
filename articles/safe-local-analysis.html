@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>顧客データを外部に送らずに分析する方法｜ちよすけラボ</title>
+<meta name="description" content="顧客リストをクラウドサービスにアップロードする前に考えたいことと、ブラウザの中だけで処理するツールの仕組みと選び方を解説します。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7051674943158450"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">ちよすけラボ</a><nav><a href="/#tools">ツール</a><a href="/articles/">解説記事</a><a href="/about.html">ちよすけラボについて</a><a href="/privacy.html">プライバシー</a></nav></div></header>
+<main class="wrap prose">
+<h1>顧客データを外部に送らずに分析する方法</h1>
+<p class="lead">「データを地図で見たい。でも、顧客リストをどこかのサーバーに預けるのは不安」という声はよく聞きます。分析の方法には、そもそもデータを外に出さないという選択肢があります。</p>
+<h2>クラウド型ツールで起きていること</h2>
+<p>多くのWebサービスでは、アップロードしたファイルはいったんサービス側のサーバーに送られ、そこで処理されます。運営会社の規約で守られているとはいえ、社内規定で「顧客データを外部サービスに送信してはいけない」と決まっている会社も少なくありません。便利さの前に、規定に触れないかが最初の確認ポイントです。</p>
+<h2>「ブラウザの中だけで処理する」という方式</h2>
+<p>最近のブラウザは高性能で、Excelファイルの読み込みや集計、地図の描画までを、利用者のパソコンの中だけで完結させることができます。この方式では、ファイルはサーバーに送信されず、通信そのものが発生しません。ちよすけラボのツールはこの方式で作っていて、さらにツールのページではブラウザの設定（Content Security Policy）で外部への送信を禁止し、仕組みとして送れないようにしています。</p>
+<h2>ツール選びの確認ポイント</h2>
+<ul>
+<li>プライバシーポリシーに「送信しない／保存しない」と明記されているか</li>
+<li>会員登録やログインなしで使えるか（登録が要るサービスは、データも預ける前提のことが多い）</li>
+<li>オフラインやローカル版など、規定に合わせた代替が用意されているか</li>
+<li>運営者情報と問い合わせ先が公開されているか</li>
+</ul>
+<h2>それでも残る注意点</h2>
+<p>データが外に出ない方式でも、扱う側の注意は残ります。たとえば、結果の地図を資料に貼るときに個人が特定できる粒度になっていないか、共用のパソコンで作業したあとにファイルを残していないか、といった点です。「このブラウザに保存する」機能があるツールでは、共用端末では保存しないのが安全です。</p>
+<p>データを守ることは、分析を諦める理由にはなりません。送らないで済む方法を選ぶことで、社内の確認も短く、安心して試せるようになります。</p>
+
+<h2>社内の確認で聞かれやすいこと</h2>
+<p>「そのツール、データはどこに送られるの？」と聞かれたら、答えはシンプルです。ブラウザの中だけで処理する方式なら「どこにも送られません。ファイルはこのパソコンの中だけで処理されます」となります。プライバシーポリシーにその旨が明記され、ツールのページで外部送信を禁止する仕組みまで入っていれば、説明の根拠もそろいます。</p>
+<p>逆に、説明できないツールは使わないのが無難です。アップロードしたファイルの扱いがポリシーに書かれていない、運営者が分からない、といったサービスに顧客データを渡すのは避けましょう。分析の便利さと、データの守りやすさは、両立させることができます。</p>
+<p><a href="/articles/">← 解説記事の一覧へ</a>　<a href="/nuriwake/">→ ぬりわけMAP福岡を開く</a></p>
+</main>
+<footer class="site"><div class="wrap"><span>© ちよすけラボ</span><span><a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/terms.html">利用規約・出典</a></span></div></footer>
+</body></html>

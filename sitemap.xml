@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chiyosuke-lab.com/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://chiyosuke-lab.com/nuriwake/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://chiyosuke-lab.com/nuriwake/guide.html</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://chiyosuke-lab.com/about.html</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://chiyosuke-lab.com/privacy.html</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://chiyosuke-lab.com/terms.html</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/nuriwake/</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/nuriwake/guide.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/about.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/privacy.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/terms.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/address-map-benefits.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/excel-address-cleanup.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/area-analysis-units.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/safe-local-analysis.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/posting-area.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/sales-territory.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/slicer-filter.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/map-for-documents.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/catchment-not-circle.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://chiyosuke-lab.com/articles/towncode-matching.html</loc><lastmod>2026-11-14</lastmod></url>
 </urlset>
