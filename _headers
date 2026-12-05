@@ -6,3 +6,8 @@
 # 分析ツール：外部へのデータ送信をブラウザ側で禁止する（広告・解析タグも入れない）
 /nuriwake/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'
+
+# キッズメニューMAP：現在地（GPS）を使うため位置情報だけ許可する
+/kids-menu/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)

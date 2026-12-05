@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>キッズメニューが安いお店MAP 福岡｜ちよすけラボ</title>
+<meta name="description" content="福岡市南区・中央区・博多区・城南区・春日市・那珂川市・大野城市のチェーン店を、子ども向けメニューの最安値で比べる地図。現在地から近くて安いお店を探せます。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://chiyosuke-lab.com/kids-menu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<style>
+/* VOICE: 子連れの親が駐車場で片手で決められる、迷わない道具
+   IDEA: お子様ランチの紙マット＋値札
+   PICTURE: 本物の地図に値札ピン、下に「近い順・安い順」のリスト
+   COLOUR/TYPE: 白い紙、トマト赤・たまご黄・寿司の青、M PLUS Rounded
+   LAYOUT: ①どこで探す？ ②地図 ③リスト の縦一本。PCは地図とリストを左右に */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#16181e);--paper:light-dark(#fff,#1f2229);--ink:light-dark(#22263a,#eef0f5);--sub:light-dark(#5d6275,#a7adbd);--line:light-dark(#e6dfcd,#343946);--red:#e8412c;--yel:#f3b300;--blue:#1f6fd1;--pink:#d81b72;--brown:#9a5a2c;--me:#1a73e8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.small{font-size:13px;color:var(--sub)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:8px solid var(--red);padding:10px 0 4px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:14px}
+.logo img{width:22px;height:22px}
+h1{font-size:clamp(24px,4vw,36px);font-weight:800;margin:8px 0 4px}
+h1 em{font-style:normal;color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:0;list-style:none;counter-reset:s}
+.how li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 10px 8px 42px;position:relative;font-size:14px;font-weight:700;line-height:1.35;counter-increment:s}
+.how li::before{content:counter(s);position:absolute;left:10px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+@media(max-width:560px){.how li{font-size:13px;padding-left:38px}}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" alt="">ちよすけラボ</a><span class="small">福岡・子連れ外食</span></div></header>
+<div class="wrap">
+  <h1>キッズメニューが<em>安い</em>お店MAP</h1>
+  <ol class="how"><li>場所を選ぶ</li><li>安い店が並ぶ</li><li>押して「ここへ行く」</li></ol>
+</div>
+
+<style>
+.pick{margin-top:12px}
+.pick h2{font-size:19px;margin-bottom:8px}
+.gps{width:100%;min-height:58px;border-radius:16px;border:0;background:var(--me);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 3px 0 #0d4fa8}
+.gps svg{width:24px;height:24px}
+.gps[aria-busy=true]{opacity:.7}
+.or{display:flex;align-items:center;gap:10px;margin:12px 0 8px;color:var(--sub);font-size:14px;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.wards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.wards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wd{min-height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);font-weight:800;font-size:16px;cursor:pointer;line-height:1.2;padding:4px}
+.wd small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.wd[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wd[aria-pressed=true] small{color:inherit}
+.msg{margin:8px 0 0;font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--yel) 22%,var(--paper));display:none}
+.msg.show{display:block}
+.msg button{border:0;background:none;text-decoration:underline;font-weight:800;cursor:pointer;padding:0}
+</style>
+<section class="wrap pick" id="pick">
+  <h2>どこで探す？</h2>
+  <button class="gps" id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg><span id="gpsT">現在地から探す</span></button>
+  <p class="msg" id="msg"></p>
+  <div class="or">または区・市を選ぶ</div>
+  <div class="wards" id="wards"></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:8px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#eee}
+@media(max-width:860px){.mapbox{position:relative;top:0}}
+#map{height:min(62vh,620px)}
+@media(max-width:860px){#map{height:46vh;min-height:300px}}
+.leaflet-container{font:inherit}
+.pt{background:var(--c);color:#fff;font-weight:800;font-size:12px;line-height:1;padding:4px 6px;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 3px #0006;white-space:nowrap;transform:translate(-50%,-100%);position:absolute;left:0;top:0}
+.pt::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:5px solid transparent;border-top-color:var(--c)}
+.pt.u{color:#22263a}
+.pt.on{scale:1.35;z-index:9;outline:3px solid #22263a}
+.pt.far{opacity:.35}
+.me{width:18px;height:18px;border-radius:50%;background:var(--me);border:3px solid #fff;box-shadow:0 0 0 2px var(--me),0 2px 6px #0006}
+.mapnote{position:absolute;z-index:500;left:8px;right:8px;top:8px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;display:none}
+.mapnote.show{display:block}
+.wl{font-weight:800;font-size:14px;color:#22263a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+</style>
+<style>
+.ctl{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--paper);font-weight:800;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0}
+.head h2{font-size:19px}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.it.open{border-color:var(--ink)}
+.it>button{width:100%;display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:0;background:none;cursor:pointer;text-align:left}
+.yen{font-weight:800;font-size:24px;line-height:1;white-space:nowrap}
+.yen small{font-size:12px;margin-left:1px}
+.yen.na{font-size:15px;color:var(--sub)}
+.nm{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
+.ad{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dist{text-align:right;font-weight:800;font-size:15px;white-space:nowrap}
+.dist small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.det{display:none;padding:0 14px 14px;border-top:1px dashed var(--line)}
+.it.open .det{display:block}
+.det ul{margin:8px 0;padding-left:1.1em}
+.bds{display:flex;flex-wrap:wrap;gap:6px}
+.bd{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--yel) 30%,var(--paper));white-space:nowrap}
+.tip{border-left:4px solid var(--yel);padding:2px 10px;margin:8px 0 0;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.go{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.go.alt{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.more{min-height:48px;border-radius:14px;border:2px dashed var(--ink);background:none;font-weight:800;cursor:pointer}
+.empty{padding:20px;text-align:center;color:var(--sub);background:var(--paper);border-radius:16px;border:2px dashed var(--line)}
+</style>
+<section class="wrap res" id="res">
+  <div class="mapbox"><div id="map" aria-label="お店の地図"></div><div class="mapnote" id="mapnote">地図の上で、いる場所をタップしてください</div></div>
+  <div>
+    <div class="ctl">
+      <div class="seg" id="sort"><button data-s="near" aria-pressed="false">近い順</button><button data-s="cheap" aria-pressed="true">安い順</button></div>
+      <div class="row" id="fP"></div>
+      <div class="row" id="fG"></div>
+    </div>
+    <div class="head"><h2 id="lt">お店リスト</h2><span class="small" id="lc"></span></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<style>
+.foot{margin:28px auto 40px}
+.foot h2{font-size:20px;margin:0 0 10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.tips div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.tips b{display:block}
+</style>
+<section class="wrap foot">
+  <h2>もっと安くするコツ</h2>
+  <div class="tips">
+    <div><b>3歳以下はドリンク無料の店が多い</b>ジョイフル・ガスト・サイゼリヤは3歳まで無料。4歳からは100〜150円くらい。</div>
+    <div><b>アプリの半額クーポンを待つ</b>ガストとジョイフルは長期休みの前後にキッズメニュー半額クーポンをよく出します。</div>
+    <div><b>すき家は100円引きクーポン</b>アプリのクーポンでお子様牛丼が170円になった月もありました。</div>
+    <div><b>大人も頼めるお子様セット</b>牧のうどんのお子様セットや、はま寿司のはまっこセットは年齢制限なし。</div>
+  </div>
+  <p class="small" style="margin-top:14px">値段は2026年12月5日時点で集めた店内の税込価格です。店舗や時期で変わるので、行く前に店頭や公式アプリで確かめてください。店の位置はOpenStreetMap（© OpenStreetMap contributors、2026年12月取得）、区・市の境界は国勢調査の町丁目境界をもとにしています。載っていない店もあります。距離は直線距離です。</p>
+  <p class="small"><a href="/">ちよすけラボ トップへ</a> ・ <a href="/privacy.html">プライバシーポリシー</a>　現在地はこの画面の中だけで使い、どこにも送信しません。</p>
+</section>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script>
+{
+const C=[
+ {id:"joy",n:"ジョイフル",g:"fam",p:152,toy:true,m:["キッズうどん 152円（単品）","キッズカレー／うどんプレート 548円（おもちゃ付）","キッズハンバーグプレート 625円（おもちゃ付）"],b:["小学生まで","3歳までドリンク・スープバー無料","キッズジョイカフェ152円"],t:"大分発・九州の定番。アプリのキッズ半額クーポンで275円〜になる時期も。",s:"2026年 公式・各紙"},
+ {id:"naka",n:"なか卯",g:"don",p:200,toy:true,m:["お子様うどん（単品）200円","お子様親子丼・カレー丼（単品）230円","うき卯きセット 450〜480円（おもちゃ付）"],b:["おもちゃ付セットあり"],t:"親子丼は卵にしっかり火が通っていて小さい子の取り分けにも使いやすい。",s:"2026年12月"},
+ {id:"suki",n:"すき家",g:"don",p:270,toy:true,m:["お子様牛丼（単品）270円","お子様カレー・とりそぼろ丼もあり","すきすきセット：おもちゃ・ドリンク・カットりんご付"],b:["アプリで100円引きの月あり"],t:"セット価格は店頭で確認を。クーポン時は単品170円。",s:"2026年9〜10月"},
+ {id:"maru",n:"丸亀製麺",g:"udon",p:290,toy:false,m:["お子さまもちもちセット 290円","小ぶっかけうどん＋うどーなつ2個＋紙パックジュース"],b:["小学6年生まで"],t:"発売時（2025年1月）の価格。量が多めで満足度が高い。",s:"2025年1月"},
+ {id:"kapp",n:"かっぱ寿司",g:"sushi",p:297,toy:false,m:["おこさまプレート 297円","おこさまセット 594円"],b:["回転寿司で最安クラス"],t:"生ものが苦手な子でも食べやすい構成。",s:"2026年10月"},
+ {id:"hama",n:"はま寿司",g:"sushi",p:319,toy:true,m:["はまっこポテトセット 319円","はまっこうどんセット 396円","はまっこしょう油ラーメンセット 440円","はまっこ3点セット 506円"],b:["ガチャ専用コイン付","大人も注文OK","店内のみ"],t:"どのセットにもガチャコインが付く。",s:"2026年9〜10月"},
+ {id:"bami",n:"バーミヤン",g:"fam",p:329,toy:true,m:["キッズメンメン 329円","キッズラーメンセット 494円","キッズハンバーグごはん 549円"],b:["ミニグッズ付","キッズドリンク110円（4歳〜）","60歳以上もキッズ価格"],t:"すかいらーく系なのでガストと同じアプリクーポンが使える。",s:"2026年11月"},
+ {id:"suke",n:"資さんうどん",g:"udon",p:330,toy:true,m:["おこさまうどん 330円（ゼリー・おもちゃ付）","おこさまうどんセット 600円（唐揚げ・ウインナー・ポテト・ジュース付）"],b:["小学生まで","座敷席のある店が多い"],t:"北九州発。夏休みに100円キャンペーンをした年も。",s:"2026年10月 店内確認"},
+ {id:"gst",n:"ガスト",g:"fam",p:362,toy:true,m:["キッズミニうどん・ミニラーメン 362円","キッズうどんプレート 549円〜","キッズミニハンバーグプレート 714円〜"],b:["お子さまドリンクバー付","ポイント＆ミニアイテム付","3歳以下ドリンクバー無料"],t:"公式Xやアプリで半額・200円引きクーポンが頻繁。",s:"2026年10月"},
+ {id:"yosh",n:"吉野家",g:"don",p:437,toy:true,m:["ミニ牛丼セット 437円（一部店舗）","ミニカレーセット 437円"],b:["ジュース・ゼリー・おもちゃ付"],t:"取り扱いのない店舗もある。",s:"2026年9月"},
+ {id:"yayo",n:"やよい軒",g:"don",p:450,toy:true,m:["お子様ランチ 450円（ジュース・デザート・おもちゃ付）"],b:["7歳以下","テイクアウト可"],t:"ハンバーグ・エビフライ入りでボリュームあり。",s:"紹介記事時点・要確認"},
+ {id:"mats",n:"松屋",g:"don",p:480,toy:true,m:["おこさま牛めしわくわくセット 480円","おこさまカレーわくわくセット 480円"],b:["おもちゃ付"],t:"",s:"2026年12月"},
+ {id:"coco",n:"ココス",g:"fam",p:484,toy:true,m:["おこさまうどん 484円","おこさまラーメン 594円","ワクワクセット 814〜924円","乳幼児向けメニュー 165円〜"],b:["小学6年生まで","お子さまドリンクバー132円"],t:"離乳食期〜小学生まで品ぞろえが厚い。",s:"2026年7月"},
+ {id:"mac",n:"マクドナルド",g:"ff",p:510,toy:true,m:["ハッピーセット 510円〜"],b:["おもちゃ付","テイクアウト可"],t:"おもちゃは週替わり・数量限定。",s:"2026年11月"},
+ {id:"kura",n:"くら寿司",g:"sushi",p:550,toy:false,m:["お子様応援セット 550円前後"],b:["ビッくらポン付"],t:"価格は以前の情報。最新は店頭で確認を。",s:"2021年・要確認"},
+ {id:"mos",n:"モスバーガー",g:"ff",p:560,toy:true,m:["ワイワイバーガーセット 560円","ワイワイチーズ 610円／ナゲット 680円"],b:["おまけを選べる"],t:"2026年7月に540円→560円。",s:"2026年11月"},
+ {id:"maki",n:"牧のうどん",g:"udon",p:590,toy:false,m:["お子様セット 590円（小うどん＋かしわ飯）"],b:["大人も注文OK","スープ継ぎ足しやかん付"],t:"福岡のソウルフード。駅・空港店は「ミニセット」表記。",s:"紹介記事時点・要確認"},
+ {id:"ring",n:"リンガーハット",g:"udon",p:590,toy:false,m:["ちびっこセット（ちゃんぽん・さらうどん・チャーハン・ナポリタン）各590円"],b:["小学生以下","ジュース・デザート付"],t:"長崎発。野菜たっぷりで親も安心。",s:"2026年11月"},
+ {id:"royl",n:"ロイヤルホスト",g:"fam",p:null,pl:"800円前後",toy:false,m:["おこさまプレート（800円前後）","ベビーフード 253円"],b:["離乳食を店で注文できる"],t:"安さより特別な日向け。",s:"2026年9月"},
+ {id:"saiz",n:"サイゼリヤ",g:"fam",p:null,pl:"取り分け",toy:false,m:["キッズメニューは廃止","ミラノ風ドリア 320円を取り分け","お子さまドリンクバー 100円（3歳まで無料）"],b:["小学生以下ドリンク100円"],t:"キッズ専用はないが、全体が安く結局安上がり。",s:"2026年10月"},
+ {id:"west",n:"ウエスト",g:"udon",p:null,pl:"なし",toy:false,m:["キッズメニューなし","ミニうどん 520円前後"],b:["24時間の店あり"],t:"だしを「ぬるめ」で頼める。",s:"2026年9月"},
+ {id:"sush",n:"スシロー",g:"sushi",p:null,pl:"なし",toy:false,m:["キッズセットなし（一皿単位で注文）"],b:[],t:"",s:"2026年"},
+ {id:"bdon",n:"びっくりドンキー",g:"fam",p:null,pl:"要確認",toy:true,m:["ぶ〜ちゃんのお子様ランチ（価格は店頭で確認）"],b:["おもちゃ付"],t:"",s:"要確認"}
+];
+const G={fam:["ファミレス","#e8412c",0],udon:["うどん・麺","#f3b300",1],don:["牛丼・定食","#9a5a2c",0],sushi:["回転寿司","#1f6fd1",0],ff:["バーガー","#d81b72",0]};
+const CM=Object.fromEntries(C.map(c=>[c.id,c]));
+const WARDS=[["南区"],["中央区"],["博多区"],["城南区"],["春日市"],["那珂川市"],["大野城市"]];
+let S=[],WG=null,me=null,ward=null,sort="cheap",fP=0,fG="all",shown=30,openI=null,pickMode=false;
+try{const v=JSON.parse(localStorage.getItem("kidsmenu")||"{}");ward=v.w||null;fP=v.p||0;fG=v.g||"all"}catch(e){}
+const save=()=>{try{localStorage.setItem("kidsmenu",JSON.stringify({w:ward,p:fP,g:fG}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// map
+const map=L.map("map",{zoomControl:true,tap:true}).setView([33.556,130.425],13);
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> | 店舗 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+const wardLayer=L.layerGroup().addTo(map),pinLayer=L.layerGroup().addTo(map);let meMk=null,meCirc=null;
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function inRing(p,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>p[1])!=(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))c=!c}return c}
+function wardOf(la,lo){for(const f of WG.features){const g=f.geometry,ps=g.type==="Polygon"?[g.coordinates]:g.coordinates;if(ps.some(pl=>inRing([lo,la],pl[0])))return f.properties.n}return null}
+function drawWards(){wardLayer.clearLayers();WG.features.forEach(f=>{const on=f.properties.n===ward;const l=L.geoJSON(f,{style:{color:on?"#e8412c":"#22263a",weight:on?3:1.2,opacity:on?.9:.45,fillColor:"#e8412c",fillOpacity:on?.06:0,dashArray:on?null:"4 4"},interactive:false});wardLayer.addLayer(l);
+ const c=l.getBounds().getCenter();if(!ward||on)wardLayer.addLayer(L.marker(c,{icon:L.divIcon({className:"",html:`<div class="wl" style="transform:translate(-50%,-50%)">${f.properties.n}</div>`}),interactive:false}))})}
+// state helpers
+const ok=s=>{const c=CM[s[0]];return (fG==="all"||c.g===fG)&&(!fP||(c.p!=null&&c.p<=fP))};
+function rows(){let r=S.map((s,i)=>({s,i,c:CM[s[0]],d:me?hav(me,[s[1],s[2]]):null})).filter(x=>ok(x.s));
+ if(ward&&!(me&&sort==="near"))r=r.filter(x=>x.s[3]===ward);
+ if(sort==="near"&&me)r.sort((a,b)=>a.d-b.d);else r.sort((a,b)=>(a.c.p??9e3)-(b.c.p??9e3)||(a.d??0)-(b.d??0));
+ return r}
+function fmtD(d){if(d==null)return"";const m=d*1000;const w=Math.max(1,Math.round(m*1.25/80)),car=Math.max(1,Math.round(d*1.4/25*60));return `${d<1?Math.round(m/10)*10+"m":d.toFixed(1)+"km"}<small>${d<1.6?"徒歩"+w+"分":"車"+car+"分"}</small>`}
+function render(){const r=rows();const vis=new Set(r.map(x=>x.i));
+ pinLayer.clearLayers();
+ r.forEach(x=>{const c=x.c,col=G[c.g][1];const mk=L.marker([x.s[1],x.s[2]],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pt${G[c.g][2]?" u":""}${openI===x.i?" on":""}" style="--c:${col}">${c.p!=null?c.p:"—"}</div>`}),zIndexOffset:openI===x.i?1000:-(c.p??900)});
+  mk.on("click",()=>{toggle(x.i,true)});pinLayer.addLayer(mk)});
+ const n=r.length;const lim=r.slice(0,shown);
+ $("lt").textContent=(sort==="near"&&me)?"現在地から近い順":(ward?`${ward}の安い順`:"安い順");
+ $("lc").textContent=`${n}店`;
+ $("list").innerHTML=n?lim.map(x=>{const c=x.c,s=x.s,col=G[c.g][1];
+  return `<div class="it${openI===x.i?" open":""}" id="it${x.i}"><button data-i="${x.i}" aria-expanded="${openI===x.i}"><span class="yen${c.p==null?" na":""}">${c.p!=null?c.p+"<small>円〜</small>":esc(c.pl)}</span><span><span class="nm"><span class="dot" style="background:${col}"></span>${esc(c.n)}</span><span class="ad">${esc(s[3])} ${esc(s[4])}${c.toy?"・おもちゃ付":""}</span></span><span class="dist">${fmtD(x.d)}</span></button>
+  <div class="det"><ul>${c.m.map(m=>`<li>${esc(m)}</li>`).join("")}</ul><div class="bds">${c.b.map(b=>`<span class="bd">${esc(b)}</span>`).join("")}</div>${c.t?`<p class="tip">${esc(c.t)}</p>`:""}<p class="small" style="margin:6px 0 0">価格の時点：${esc(c.s)}</p>
+  <div class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s[1]},${s[2]}&travelmode=${x.d!=null&&x.d<1.6?"walking":"driving"}">ここへ行く</a><button class="go alt" data-z="${x.i}">地図で見る</button></div></div></div>`}).join("")+(n>shown?`<button class="more" id="more">もっと見る（残り${n-shown}店）</button>`:"")
+  :`<div class="empty">条件に合うお店がありません。予算やジャンルをゆるめてください。</div>`;
+ const mb=$("more");if(mb)mb.onclick=()=>{shown+=30;render()};
+ document.querySelectorAll("#sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sort));
+ document.querySelectorAll("#wards .wd").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===ward&&!(me&&sort==="near")));
+ document.querySelectorAll("#fP .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===fP));
+ document.querySelectorAll("#fG .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===fG));
+}
+function toggle(i,fromMap){openI=openI===i&&!fromMap?null:i;const r=rows();const pos=r.findIndex(x=>x.i===i);if(pos>=shown)shown=pos+1;render();
+ if(openI!=null){const el=$("it"+i);if(el&&fromMap)el.scrollIntoView({behavior:"smooth",block:"center"})}}
+$("list").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(z){const s=S[+z.dataset.z];map.setView([s[1],s[2]],17);$("map").scrollIntoView({behavior:"smooth",block:"center"});return}
+ const b=e.target.closest("button[data-i]");if(b)toggle(+b.dataset.i,false)});
+// controls
+$("fP").innerHTML=[[0,"予算：すべて"],[300,"300円まで"],[400,"400円まで"],[500,"500円まで"]].map(([v,l])=>`<button class="chip" data-p="${v}">${l}</button>`).join("");
+$("fG").innerHTML=[["all","すべてのお店",""],...Object.entries(G).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button class="chip" data-g="${k}">${c?`<span class="dot" style="background:${c}"></span>`:""}${l}</button>`).join("");
+$("fP").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fP=+b.dataset.p;shown=30;openI=null;save();render()};
+$("fG").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;fG=b.dataset.g;shown=30;openI=null;save();render()};
+$("sort").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="near"&&!me){askLoc();return}sort=b.dataset.s;shown=30;openI=null;render();if(sort==="near"&&me)map.setView(me,15)};
+$("wards").onclick=e=>{const b=e.target.closest(".wd");if(!b)return;selectWard(b.dataset.w)};
+function selectWard(w){ward=w;sort="cheap";shown=30;openI=null;save();drawWards();render();const f=WG.features.find(f=>f.properties.n===w);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[10,10]});$("res").scrollIntoView({behavior:"smooth"})}
+// location
+function msg(t){const m=$("msg");m.innerHTML=t;m.classList.toggle("show",!!t)}
+function setMe(la,lo,acc){me=[la,lo];if(!meMk){meMk=L.marker(me,{icon:L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],html:'<div class="me"></div>'}),zIndexOffset:2000}).addTo(map);meCirc=L.circle(me,{radius:acc||50,color:"#1a73e8",weight:1,fillOpacity:.1,interactive:false}).addTo(map)}else{meMk.setLatLng(me);meCirc.setLatLng(me).setRadius(acc||50)}
+ const w=wardOf(la,lo);ward=w||ward;sort="near";shown=30;openI=null;drawWards();render();map.setView(me,15);
+ $("gpsT").textContent="現在地を更新";msg(w?`現在地：<b>${w}</b>。近い順に並べました。`:"現在地はこの地図の範囲外のようです。範囲内のお店を近い順に並べました。");$("res").scrollIntoView({behavior:"smooth"})}
+function askLoc(){if(!navigator.geolocation){manual("この端末では位置情報が使えません。");return}
+ const b=$("gps");b.setAttribute("aria-busy","true");$("gpsT").textContent="現在地を確認中…";
+ navigator.geolocation.getCurrentPosition(p=>{b.removeAttribute("aria-busy");setMe(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},
+  err=>{b.removeAttribute("aria-busy");$("gpsT").textContent="現在地から探す";manual(err.code===1?"位置情報が許可されませんでした。ブラウザの設定で許可するか、":"現在地がうまく取れませんでした。")},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+function manual(t){msg(`${t}<button id="mbtn">地図をタップして場所を指定</button>できます。`);$("mbtn").onclick=()=>{pickMode=true;$("mapnote").classList.add("show");$("map").scrollIntoView({behavior:"smooth",block:"center"})}}
+map.on("click",e=>{if(!pickMode)return;pickMode=false;$("mapnote").classList.remove("show");setMe(e.latlng.lat,e.latlng.lng,30)});
+$("gps").onclick=askLoc;
+// load
+Promise.all([fetch("stores.json").then(r=>r.json()),fetch("wards.json").then(r=>r.json())]).then(([s,w])=>{S=s;WG=w;
+ const cnt={};S.forEach(x=>cnt[x[3]]=(cnt[x[3]]||0)+1);
+ $("wards").innerHTML=WARDS.map(([n])=>`<button class="wd" data-w="${n}">${n}<small>${cnt[n]||0}店</small></button>`).join("")+`<button class="wd" data-w="">ぜんぶ<small>${S.length}店</small></button>`;
+ $("wards").querySelector('[data-w=""]').onclick=e=>{e.stopPropagation();ward=null;sort=me?sort:"cheap";save();drawWards();render();map.fitBounds(L.geoJSON(WG).getBounds());$("res").scrollIntoView({behavior:"smooth"})};
+ drawWards();render();
+ if(ward){const f=WG.features.find(f=>f.properties.n===ward);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[10,10]})}else map.fitBounds(L.geoJSON(WG).getBounds())
+}).catch(()=>{$("list").innerHTML='<div class="empty">データを読み込めませんでした。ページを再読み込みしてください。</div>'});
+}
+</script>
+</body>
+</html>
